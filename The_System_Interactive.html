@@ -53,29 +53,47 @@ section .section-desc{color:var(--muted);font-size:1.05rem;max-width:700px;margi
 .stat .num{font-size:2rem;font-weight:800;color:var(--accent)}
 .stat .label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:0.25rem}
 
+/* CO-FOUNDER DNA */
+.dna-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
+.dna-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all 0.3s}
+.dna-card:hover{border-color:var(--green);transform:translateY(-3px)}
+.dna-card.kill{border-color:rgba(239,68,68,0.3)}
+.dna-card.kill:hover{border-color:var(--red)}
+.dna-card h4{font-size:0.95rem;font-weight:700;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
+.dna-card .trait{display:flex;gap:0.5rem;margin-bottom:0.5rem;font-size:0.85rem;color:var(--muted)}
+.dna-card .trait .tag{font-weight:600;color:var(--text);min-width:110px;flex-shrink:0;font-size:0.82rem}
+.dna-card .trait .check{color:var(--green);min-width:18px}
+.dna-card .trait .cross{color:var(--red);min-width:18px}
+.dna-qualifier{background:linear-gradient(135deg,rgba(34,197,94,0.1),rgba(34,197,94,0.05));border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:1.25rem;margin-top:1.5rem;font-size:0.88rem}
+.dna-qualifier strong{color:var(--green)}
+.dna-disqualifier{background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(239,68,68,0.05));border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:1.25rem;margin-top:1rem;font-size:0.88rem}
+.dna-disqualifier strong{color:var(--red)}
+
 /* PIPELINE */
 .pipeline{display:flex;gap:0;margin:3rem 0;overflow-x:auto;padding-bottom:1rem}
 .stage-card{flex:1;min-width:160px;position:relative;cursor:pointer;transition:all 0.4s}
+.stage-card.no-click{cursor:default}
 .stage-card:hover{transform:translateY(-6px)}
 .stage-card .stage-header{padding:1rem;text-align:center;border-radius:12px 12px 0 0;position:relative}
 .stage-card:nth-child(1) .stage-header{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
-.stage-card:nth-child(2) .stage-header{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
-.stage-card:nth-child(3) .stage-header{background:linear-gradient(135deg,#06b6d4,#22d3ee)}
-.stage-card:nth-child(4) .stage-header{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
-.stage-card:nth-child(5) .stage-header{background:linear-gradient(135deg,#f97316,#fb923c)}
-.stage-card:nth-child(6) .stage-header{background:linear-gradient(135deg,#22c55e,#4ade80)}
+.stage-card:nth-child(3) .stage-header{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
+.stage-card:nth-child(5) .stage-header{background:linear-gradient(135deg,#06b6d4,#22d3ee)}
+.stage-card:nth-child(7) .stage-header{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+.stage-card:nth-child(9) .stage-header{background:linear-gradient(135deg,#f97316,#fb923c)}
+.stage-card:nth-child(11) .stage-header{background:linear-gradient(135deg,#22c55e,#4ade80)}
 .stage-card .stage-num{font-size:0.65rem;text-transform:uppercase;letter-spacing:2px;opacity:0.8}
 .stage-card .stage-name{font-size:1rem;font-weight:700;margin-top:0.25rem}
 .stage-card .stage-body{background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:1rem;font-size:0.8rem;color:var(--muted);min-height:160px}
 .stage-card .stage-body .detail{margin-bottom:0.5rem}
 .stage-card .stage-body .detail strong{color:var(--text);font-size:0.78rem}
 .stage-arrow{display:flex;align-items:center;padding:0 0.25rem;color:var(--muted);font-size:1.5rem;flex-shrink:0}
+.stage-card .click-hint{font-size:0.65rem;color:var(--accent2);text-align:center;margin-top:0.5rem;font-weight:500;opacity:0.7}
 
 /* STAGE DETAIL MODAL */
 .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:2rem}
 .modal-overlay.active{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:2.5rem;position:relative}
-.modal .close-btn{position:absolute;top:1rem;right:1rem;background:var(--card2);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all 0.3s}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;padding:2.5rem;position:relative}
+.modal .close-btn{position:absolute;top:1rem;right:1rem;background:var(--card2);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all 0.3s;z-index:10}
 .modal .close-btn:hover{background:var(--red);border-color:var(--red)}
 .modal h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem}
 .modal .criteria-section{margin-bottom:1.5rem}
@@ -87,22 +105,36 @@ section .section-desc{color:var(--muted);font-size:1.05rem;max-width:700px;margi
 .modal .meta-item{background:var(--card2);border-radius:10px;padding:1rem}
 .modal .meta-item .meta-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:0.25rem}
 .modal .meta-item .meta-value{font-size:1rem;font-weight:600}
+/* Framework sections inside modals */
+.modal .framework-section{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.modal .framework-section h5{font-size:0.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--amber);margin-bottom:0.75rem;font-weight:700}
+.modal .framework-section p{font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem}
+.modal .framework-section .step-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.5rem}
+.modal .framework-section .step-item{background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:8px;padding:0.6rem;font-size:0.8rem}
+.modal .framework-section .step-item strong{color:var(--text);font-size:0.78rem}
+.modal .phase-tag{display:inline-block;background:rgba(59,130,246,0.15);color:var(--accent2);padding:0.2rem 0.6rem;border-radius:6px;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.75rem}
+.modal .week-tag{display:inline-block;background:rgba(245,158,11,0.15);color:var(--amber);padding:0.2rem 0.6rem;border-radius:6px;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;margin-right:0.5rem}
 
 /* OKR CASCADE */
 .cascade{display:flex;flex-direction:column;align-items:center;gap:0;margin:2rem 0}
-.cascade-level{width:100%;max-width:800px;position:relative}
+.cascade-level{width:100%;max-width:900px;position:relative}
 .cascade-bar{padding:1.25rem 2rem;border-radius:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all 0.3s}
 .cascade-bar:hover{transform:scale(1.02)}
 .cascade-bar h4{font-weight:700;font-size:1rem}
 .cascade-bar .cascade-owner{font-size:0.8rem;opacity:0.8;background:rgba(255,255,255,0.1);padding:0.2rem 0.8rem;border-radius:999px}
-.cascade-level:nth-child(1) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #2563eb}
-.cascade-level:nth-child(2) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #3b82f6;margin-left:3rem;margin-right:3rem}
-.cascade-level:nth-child(3) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #60a5fa;margin-left:6rem;margin-right:6rem}
-.cascade-level:nth-child(4) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #93c5fd;margin-left:9rem;margin-right:9rem}
-.cascade-level:nth-child(5) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #bfdbfe;margin-left:12rem;margin-right:12rem}
+.cascade-level:nth-child(1) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #dc2626}
+.cascade-level:nth-child(3) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #f59e0b;margin-left:2rem;margin-right:2rem}
+.cascade-level:nth-child(5) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #22c55e;margin-left:4rem;margin-right:4rem}
+.cascade-level:nth-child(7) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #3b82f6;margin-left:6rem;margin-right:6rem}
+.cascade-level:nth-child(9) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #60a5fa;margin-left:8rem;margin-right:8rem}
+.cascade-level:nth-child(11) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #93c5fd;margin-left:10rem;margin-right:10rem}
+.cascade-level:nth-child(13) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #8b5cf6;margin-left:10rem;margin-right:10rem}
 .cascade-connector{width:2px;height:24px;background:var(--border);margin:0 auto}
 .cascade-detail{display:none;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-top:0.5rem;font-size:0.88rem;color:var(--muted);line-height:1.7}
 .cascade-detail.open{display:block}
+.cascade-detail .okr-obj{background:rgba(59,130,246,0.08);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:0.75rem 1rem;margin-bottom:0.75rem}
+.cascade-detail .okr-obj strong{color:var(--text);display:block;margin-bottom:0.25rem;font-size:0.9rem}
+.cascade-detail .okr-obj .kr{font-size:0.82rem;padding:0.15rem 0;color:var(--muted)}
 
 /* CAMPAIGN TIERS */
 .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0}
@@ -116,7 +148,13 @@ section .section-desc{color:var(--muted);font-size:1.05rem;max-width:700px;margi
 .tier-card .tier-subtitle{font-size:0.8rem;opacity:0.85;margin-top:0.25rem}
 .tier-card .tier-body{padding:1.5rem}
 .tier-card .tier-body .tier-item{display:flex;gap:0.75rem;margin-bottom:0.75rem;font-size:0.85rem;color:var(--muted)}
-.tier-card .tier-body .tier-item .tier-label{font-weight:600;color:var(--text);min-width:70px;flex-shrink:0}
+.tier-card .tier-body .tier-item .tier-label{font-weight:600;color:var(--text);min-width:80px;flex-shrink:0}
+.hub-responsibility{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-top:2rem}
+.hub-responsibility h3{font-size:1.15rem;font-weight:700;margin-bottom:1rem;color:var(--accent2)}
+.hub-resp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.hub-resp-item{background:var(--card2);border-radius:10px;padding:1rem;border-left:3px solid var(--accent)}
+.hub-resp-item h4{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+.hub-resp-item p{font-size:0.82rem;color:var(--muted)}
 
 /* MEETING ARCHITECTURE */
 .meeting-timeline{position:relative;padding-left:3rem;margin:2rem 0}
@@ -140,7 +178,6 @@ section .section-desc{color:var(--muted);font-size:1.05rem;max-width:700px;margi
 .org-node .org-title{font-size:0.85rem;font-weight:600;margin-top:0.25rem}
 .org-node .org-reports{font-size:0.7rem;color:var(--muted);margin-top:0.25rem}
 .org-connector{width:2px;height:20px;background:var(--border);margin:0 auto}
-.org-hline{height:2px;background:var(--border);margin:0 2rem}
 
 /* TRANSITION TIMELINE */
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin:2rem 0}
@@ -189,6 +226,8 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
   .stage-arrow{transform:rotate(90deg);padding:0.25rem 0}
   .cascade-level:nth-child(n) .cascade-bar{margin-left:0;margin-right:0}
   .modal .meta-grid{grid-template-columns:1fr}
+  .dna-grid{grid-template-columns:1fr}
+  .modal .framework-section .step-grid{grid-template-columns:1fr}
 }
 
 /* ANIMATIONS */
@@ -202,6 +241,7 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
   <div class="logo">THE SYSTEM</div>
   <div class="nav-links">
     <a href="#problem">Problem</a>
+    <a href="#cofounders">Co-Founders</a>
     <a href="#pipeline">Stage Gates</a>
     <a href="#okrs">OKRs</a>
     <a href="#campaigns">Campaigns</a>
@@ -259,7 +299,7 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
     <div class="problem-card fade-in">
       <div class="icon">&#9881;</div>
       <h3>Structural Fragility</h3>
-      <p>One leader has 17 direct reports. Social Media is dependent on one person. I&V team is 3 people for the entire portfolio. 6 employees unallocated.</p>
+      <p>One leader has 17 direct reports. I&V team is 3 people for the entire portfolio. 6 employees unallocated.</p>
     </div>
     <div class="problem-card fade-in">
       <div class="icon">&#128176;</div>
@@ -269,74 +309,146 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
   </div>
 </section>
 
+<!-- CO-FOUNDER DNA -->
+<section id="cofounders">
+  <div class="section-badge fade-in">The Foundation</div>
+  <h2 class="fade-in">Co-Founder Qualification Criteria</h2>
+  <p class="section-desc fade-in">A venture studio is only as strong as its founders. We hold co-founders to the same SSG Commando standard (top 3%) we demand of every hire. The same A/B/C talent grading system applies: 7 dimensions, quarterly assessment, two-quarter C-grade exit rule. No exceptions. Co-founders who can't build from zero, adopt the system, or lead a team have no place leading a venture.</p>
+
+  <div class="dna-grid fade-in">
+    <div class="dna-card">
+      <h4><span style="font-size:1.2rem">&#127919;</span> Ownership & Accountability</h4>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Full Ownership</span>Treats the venture as their own company, not a DL project. Takes full accountability for outcomes including failures. Accountable without prompting.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">P&L Mastery</span>Understands unit economics, burn rate, LTV/CAC, and revenue path. Can explain their own financials under pressure.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Decision Velocity</span>Makes decisions with data, escalates with solutions not problems. Completes work in 50-70% of estimated time. Proactively solves adjacent problems.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Zero Blame</span>Publicly owns failures. Never blames team, market, or resources. Can articulate what they personally shipped vs. what the team shipped.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Burn Discipline</span>Treats every dollar as their own. No resource waste. Understands stage-appropriate spend ($0 in Ideation, $10K in Validation, $50K in MVP).</div>
+    </div>
+    <div class="dna-card">
+      <h4><span style="font-size:1.2rem">&#128218;</span> Industry & Domain Expertise</h4>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Market Depth</span>Can name 10+ competitors, explain their strengths/weaknesses. Has done Dunford analysis. Knows the category driver products.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Customer Empathy</span>Has talked to 20+ target customers. Knows their pain viscerally. Can score Pain at 4-5/5 from direct conversations, not desk research.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Trend Awareness</span>Understands regulatory, tech, and cultural shifts in their space. Can cite the "Why Now?" with an external change, not just "we had the idea."</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Network & KOLs</span>Has built relationships with industry players, advisors, or Key Opinion Leaders. Can activate 3+ connectors for validation within a week.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Builder Evidence</span>Has created something from nothing: a side project, startup, community, or tool. Not just corporate experience with no independent creation.</div>
+    </div>
+    <div class="dna-card">
+      <h4><span style="font-size:1.2rem">&#9881;</span> System Adoption & Discipline</h4>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Process Champion</span>Adopts The System willingly. Champions new systems. Provides constructive feedback on processes. Documents everything. Uses ClickUp daily.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Stage Gate Ready</span>Understands gates are survival filters, not bureaucracy. Prepares evidence for gate reviews. Never lobbies to skip stages.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">OKR Mastery</span>Can set, cascade, and score OKRs. Knows 0.7 = success (Google standard). Submits quarterly report cards with evidence on time.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">AI-First (20x)</span>Uses AI tools daily. Has built personal workflows. Shares AI productivity techniques with team. Demonstrates 20x productivity standard. Resistance to AI is a disqualifying trait.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Reporting Cadence</span>Submits all reports on time. Monthly Venture Report, OKR updates, meeting attendance 90%+. No compliance gaps.</div>
+    </div>
+    <div class="dna-card">
+      <h4><span style="font-size:1.2rem">&#128101;</span> Team Leadership & Management</h4>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">A-Grade Magnet</span>Can recruit, inspire, and retain A-grade talent. Elevates everyone around them. Team performs better when they are present.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Delegation</span>Knows when to do and when to delegate. Builds leverage. No one on the team is idle or confused about their role.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Radical Feedback</span>Gives and receives direct feedback without ego. Collaborative, low-ego, direct communicator. Comfortable with radical transparency.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Builder DNA</span>Thrives in ambiguity. Comfortable with pivots. Creates structure from chaos. Does not need established playbooks to function.</div>
+      <div class="trait"><span class="check">&#10003;</span><span class="tag">Culture Setter</span>Zero political behavior. No name-dropping. Mentors without being asked. Creates a culture where B-players become A-players.</div>
+    </div>
+  </div>
+
+  <!-- A/B/C Grading for Co-Founders -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-top:2rem" class="fade-in">
+    <h4 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--accent2)">&#128200; Co-Founder Grading: The 7 Dimensions (Quarterly)</h4>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem">Co-founders are graded on the same 7 dimensions as every team member. Quarterly. No exceptions. Evidence-based, not opinion-based. Two consecutive C-grades = exit.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem">
+      <div style="background:var(--card2);border-radius:10px;padding:0.75rem;border-left:3px solid var(--green);font-size:0.82rem"><strong style="color:var(--text)">1. Output Quality</strong><br><span style="color:var(--muted)">Deliverables exceed targets. Minimal revision needed. Creates frameworks others adopt.</span></div>
+      <div style="background:var(--card2);border-radius:10px;padding:0.75rem;border-left:3px solid var(--green);font-size:0.82rem"><strong style="color:var(--text)">2. Velocity</strong><br><span style="color:var(--muted)">Completes work in 50-70% of estimated time. Proactively identifies adjacent problems.</span></div>
+      <div style="background:var(--card2);border-radius:10px;padding:0.75rem;border-left:3px solid var(--green);font-size:0.82rem"><strong style="color:var(--text)">3. AI Adoption</strong><br><span style="color:var(--muted)">Uses AI tools daily. Built personal workflows. Shares techniques. 20x productivity.</span></div>
+      <div style="background:var(--card2);border-radius:10px;padding:0.75rem;border-left:3px solid var(--green);font-size:0.82rem"><strong style="color:var(--text)">4. System Compliance</strong><br><span style="color:var(--muted)">Champions new systems. Constructive feedback. Documents everything. Zero workarounds.</span></div>
+      <div style="background:var(--card2);border-radius:10px;padding:0.75rem;border-left:3px solid var(--green);font-size:0.82rem"><strong style="color:var(--text)">5. Ownership</strong><br><span style="color:var(--muted)">Full outcome ownership. Escalates with solutions. Accountable without prompting.</span></div>
+      <div style="background:var(--card2);border-radius:10px;padding:0.75rem;border-left:3px solid var(--green);font-size:0.82rem"><strong style="color:var(--text)">6. Builder DNA</strong><br><span style="color:var(--muted)">Thrives in ambiguity. Comfortable with pivots. Creates structure from chaos.</span></div>
+      <div style="background:var(--card2);border-radius:10px;padding:0.75rem;border-left:3px solid var(--green);font-size:0.82rem"><strong style="color:var(--text)">7. Team Impact</strong><br><span style="color:var(--muted)">Elevates everyone. Mentors without being asked. Team performs better with them.</span></div>
+    </div>
+  </div>
+
+  <div class="dna-qualifier fade-in">
+    <strong>&#10003; QUALIFYING TRAITS (Long-Term Co-Founder):</strong> A-grade or strong B-grade across all 7 dimensions for 2+ consecutive quarters. Venture has advanced at least one stage under their leadership. Team rates them 8/10+ on leadership in 360-degree peer feedback. System compliance at 90%+ (meetings, reports, ClickUp, OKR submissions). Has a 5-year vision for the venture, not just a quarterly plan. Equity-level commitment demonstrated through velocity and sacrifice. Can scale from Stage 2 through Growth (Stage 5). Evidence portfolio of personal contribution (not "the team did it").
+  </div>
+
+  <div class="dna-disqualifier fade-in">
+    <strong>&#10007; KILL CRITERIA (Co-Founder Exit Triggers):</strong> Cannot articulate venture strategy in &lt;60 seconds. Blames team or market for failures (zero Ownership score). Resists System adoption: missed 2+ reports, no ClickUp usage, creates workarounds that bypass governance. No industry relationships after 6 months. Team attrition &gt;30% under their leadership (negative Team Impact). Two consecutive C-grade quarters on any dimension = automatic exit (same rule as all employees). Cannot explain their own unit economics. Treats DL resources as "free" with no burn discipline. Political behavior: lobbying Alpha to bypass gates, name-dropping, excessive negotiation before demonstrating value. Resistant to AI tools &mdash; defaults to manual processes despite training. Paralyzed by ambiguity &mdash; requires complete playbooks to function. Creates drag on team: complaints, negativity, or politics.
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-top:1.5rem;font-size:0.88rem;color:var(--muted)" class="fade-in">
+    <strong style="color:var(--amber)">Short-Term vs Long-Term Co-Founder:</strong> A <strong>short-term co-founder</strong> (6-12 month engagement) must demonstrate Ownership, Domain Expertise, System Adoption, and AI Fluency &mdash; minimum B-grade across all 7 dimensions. They must pass the SSG Filter (Builder DNA + AI Fluency + Velocity Evidence + Ownership Proof + System Orientation + Culture Fit). A <strong>long-term co-founder</strong> additionally needs A-grade Team Leadership, equity-level commitment, and the ability to scale from Stage 2 through Growth. They must show evidence of elevating others (Dimension 7: Team Impact), building frameworks others adopt (Dimension 1: Output Quality), and maintaining 0.7+ OKR scores for 2+ consecutive quarters. The A/B/C grading cycle runs quarterly &mdash; co-founders are not exempt. Consistently C-grade co-founders trigger the same two-quarter exit process as any team member.
+  </div>
+</section>
+
 <!-- VENTURE PIPELINE -->
 <section id="pipeline">
   <div class="section-badge fade-in">Pillar 1</div>
   <h2 class="fade-in">Venture Lifecycle: Stage Gates</h2>
-  <p class="section-desc fade-in">Every venture must pass through 6 defined stages. No stage can be skipped. Resources, team composition, and investment scale with each gate passage. Click any stage for details.</p>
+  <p class="section-desc fade-in">Every venture must pass through 6 defined stages. No stage can be skipped. Resources, team, and investment scale with each gate. Click Stage 0, 1, or 2 for detailed frameworks. Stages 3-5 show highlights.</p>
 
   <div class="pipeline fade-in">
     <div class="stage-card" onclick="openModal(0)">
       <div class="stage-header"><div class="stage-num">Stage 0</div><div class="stage-name">Idea Intake</div></div>
       <div class="stage-body">
-        <div class="detail"><strong>Duration:</strong> 2-4 weeks</div>
-        <div class="detail"><strong>Team:</strong> Founder only</div>
-        <div class="detail"><strong>Budget:</strong> $0-5K</div>
+        <div class="detail"><strong>Duration:</strong> 1-2 weeks</div>
+        <div class="detail"><strong>Team:</strong> Co-Founder only</div>
+        <div class="detail"><strong>Budget:</strong> $0</div>
         <div class="detail"><strong>Gate:</strong> Alpha + Bravo review</div>
-        <div class="detail"><strong>Kill if:</strong> TAM &lt; $300M or founder loses conviction</div>
+        <div class="detail"><strong>Kill if:</strong> Founder fails DNA check</div>
+        <div class="click-hint">Click for details</div>
       </div>
     </div>
     <div class="stage-arrow">&#8594;</div>
     <div class="stage-card" onclick="openModal(1)">
       <div class="stage-header"><div class="stage-num">Stage 1</div><div class="stage-name">Ideation</div></div>
       <div class="stage-body">
-        <div class="detail"><strong>Duration:</strong> 6-12 weeks</div>
-        <div class="detail"><strong>Team:</strong> I&V Pod (3 people)</div>
-        <div class="detail"><strong>Budget:</strong> $50-150K</div>
+        <div class="detail"><strong>Duration:</strong> 2-3 weeks max</div>
+        <div class="detail"><strong>Team:</strong> I&V Pod + Co-Founder</div>
+        <div class="detail"><strong>Budget:</strong> $0</div>
         <div class="detail"><strong>Gate:</strong> InV Protocol Phase 1</div>
-        <div class="detail"><strong>Kill if:</strong> No insights after 12 interviews</div>
+        <div class="detail"><strong>Kill if:</strong> Gate 0 quality check fails</div>
+        <div class="click-hint">Click for full framework</div>
       </div>
     </div>
     <div class="stage-arrow">&#8594;</div>
     <div class="stage-card" onclick="openModal(2)">
       <div class="stage-header"><div class="stage-num">Stage 2</div><div class="stage-name">Validation</div></div>
       <div class="stage-body">
-        <div class="detail"><strong>Duration:</strong> 5 weeks (InV Phase 2)</div>
-        <div class="detail"><strong>Team:</strong> I&V Pod + prototype eng</div>
-        <div class="detail"><strong>Budget:</strong> $100-250K</div>
+        <div class="detail"><strong>Duration:</strong> 4-6 weeks</div>
+        <div class="detail"><strong>Team:</strong> I&V Pod + VGL (optional)</div>
+        <div class="detail"><strong>Budget:</strong> $10,000</div>
         <div class="detail"><strong>Gate:</strong> 3+ LOIs, Wynter &gt;3.5</div>
-        <div class="detail"><strong>Kill if:</strong> &lt;10 customer signals at 16 wks</div>
+        <div class="detail"><strong>Kill if:</strong> RED at Week 5 verdict</div>
+        <div class="click-hint">Click for full framework</div>
       </div>
     </div>
     <div class="stage-arrow">&#8594;</div>
-    <div class="stage-card" onclick="openModal(3)">
+    <div class="stage-card no-click">
       <div class="stage-header"><div class="stage-num">Stage 3</div><div class="stage-name">MVP</div></div>
       <div class="stage-body">
-        <div class="detail"><strong>Duration:</strong> 8-12 weeks</div>
+        <div class="detail"><strong>Duration:</strong> 8-10 weeks</div>
         <div class="detail"><strong>Team:</strong> Lean Pod (5-6)</div>
-        <div class="detail"><strong>Budget:</strong> $250K-750K</div>
+        <div class="detail"><strong>Budget:</strong> $50,000</div>
         <div class="detail"><strong>Gate:</strong> First paying customers</div>
-        <div class="detail"><strong>Kill if:</strong> No revenue signal at 20 wks</div>
+        <div class="detail"><strong>Kill if:</strong> No revenue signal at 10 wks</div>
       </div>
     </div>
     <div class="stage-arrow">&#8594;</div>
-    <div class="stage-card" onclick="openModal(4)">
+    <div class="stage-card no-click">
       <div class="stage-header"><div class="stage-num">Stage 4</div><div class="stage-name">PMF</div></div>
       <div class="stage-body">
-        <div class="detail"><strong>Duration:</strong> 12-24 months</div>
+        <div class="detail"><strong>Duration:</strong> 12-20 months</div>
         <div class="detail"><strong>Team:</strong> Full Pod (8-10)</div>
-        <div class="detail"><strong>Budget:</strong> $750K-2M</div>
+        <div class="detail"><strong>Budget:</strong> $20,000 MRR target</div>
         <div class="detail"><strong>Gate:</strong> $20K MRR, LTV/CAC &gt;3x</div>
-        <div class="detail"><strong>Kill if:</strong> Traction plateau for 3 months</div>
+        <div class="detail"><strong>Kill if:</strong> Churn plateau, PMF not hit</div>
       </div>
     </div>
     <div class="stage-arrow">&#8594;</div>
-    <div class="stage-card" onclick="openModal(5)">
+    <div class="stage-card no-click">
       <div class="stage-header"><div class="stage-num">Stage 5</div><div class="stage-name">Growth</div></div>
       <div class="stage-body">
         <div class="detail"><strong>Duration:</strong> 24+ months</div>
         <div class="detail"><strong>Team:</strong> Full Pod + Growth</div>
-        <div class="detail"><strong>Budget:</strong> $2M-5M+</div>
+        <div class="detail"><strong>Budget:</strong> Scale budget</div>
         <div class="detail"><strong>Gate:</strong> Series A readiness</div>
         <div class="detail"><strong>Target:</strong> Scale channels, expand ICP</div>
       </div>
@@ -348,64 +460,173 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
 <section id="okrs">
   <div class="section-badge fade-in">Pillar 2</div>
   <h2 class="fade-in">OKR Cascade: Everyone Knows Their Number</h2>
-  <p class="section-desc fade-in">Portfolio OKRs cascade down through 5 levels. Every person in the organization can trace their work back to the portfolio objective. Click any level for details.</p>
+  <p class="section-desc fade-in">Alpha sets three portfolio-level OKRs: Business, Infrastructure, and Talent. Ventures align their OKRs to Alpha's Business OKRs. Then GTM, Engineering, VGLs, and Hub Leads inherit and cascade down. OKRs differ by venture stage. Click any level.</p>
 
   <div class="cascade fade-in">
+    <!-- Level 1: Alpha Business -->
     <div class="cascade-level">
       <div class="cascade-bar" onclick="toggleCascade(this)">
-        <h4>Level 1: Portfolio OKRs</h4>
+        <h4>&#127919; Alpha OKR 1: Business</h4>
         <span class="cascade-owner">Alpha (CEO) | Annual</span>
       </div>
       <div class="cascade-detail">
-        <strong>Example:</strong> O: Build 3 profitable, venture-backed companies by Dec 2026<br>
-        KR1: 2+ ventures at/past PMF ($20K MRR) | KR2: 60% stage advancement rate | KR3: Zero resources on pre-validation ventures<br>
-        <strong>Review:</strong> Annual planning (January) + mid-year review (July). Quarterly check-ins.
+        <div class="okr-obj">
+          <strong>O1: Set a path for two businesses to hit Product-Market Fit</strong>
+          <div class="kr">KR1: 2+ ventures pass Stage 2 gate and enter MVP by Q2 2026</div>
+          <div class="kr">KR2: At least 1 venture achieves $20K MRR by Dec 2026</div>
+          <div class="kr">KR3: Stage advancement rate across portfolio reaches 60%+</div>
+          <div class="kr">KR4: Zero resources allocated to ventures that haven't passed their current gate</div>
+        </div>
+        <em>This is the primary business OKR. All venture OKRs must align here. Ventures inherit these as their North Star.</em>
       </div>
     </div>
     <div class="cascade-connector"></div>
+
+    <!-- Level 2: Alpha Infrastructure -->
     <div class="cascade-level">
       <div class="cascade-bar" onclick="toggleCascade(this)">
-        <h4>Level 2: Venture OKRs</h4>
+        <h4>&#9881; Alpha OKR 2: Infrastructure & Systems</h4>
+        <span class="cascade-owner">Alpha + Charlie | Annual</span>
+      </div>
+      <div class="cascade-detail">
+        <div class="okr-obj">
+          <strong>O2: Make existing infrastructure robust and efficient through HR and AI technology</strong>
+          <div class="kr">KR1: Tool consolidation from 25+ to 6-8 core tools by Q3</div>
+          <div class="kr">KR2: 100% of active ventures operating on standardized ClickUp + reporting cadence by Q2</div>
+          <div class="kr">KR3: Every team member demonstrates AI-augmented workflow (20x productivity standard)</div>
+          <div class="kr">KR4: Process adherence rate across all meetings, reports, and gate reviews hits 90%+</div>
+        </div>
+        <em>Owned by Charlie for execution. This OKR drives Foxtrot's operational work and the Synapse/Marketing OS roadmap.</em>
+      </div>
+    </div>
+    <div class="cascade-connector"></div>
+
+    <!-- Level 3: Alpha Talent -->
+    <div class="cascade-level">
+      <div class="cascade-bar" onclick="toggleCascade(this)">
+        <h4>&#128101; Alpha OKR 3: Talent Density</h4>
+        <span class="cascade-owner">Alpha + Bravo | Annual</span>
+      </div>
+      <div class="cascade-detail">
+        <div class="okr-obj">
+          <strong>O3: Upgrade, groom A & B players, and exit C players at every level</strong>
+          <div class="kr">KR1: First A/B/C grading cycle completed for 100% of org by end of Q2</div>
+          <div class="kr">KR2: All C-grade employees on PIP or exited within 30 days of second consecutive C</div>
+          <div class="kr">KR3: A-grade retention rate of 95%+ (zero voluntary A-grade exits)</div>
+          <div class="kr">KR4: Every new hire has a Day-1 Scorecard before offer letter is sent</div>
+          <div class="kr">KR5: Cross-venture learning sessions held monthly by every Hub Lead</div>
+        </div>
+        <em>This OKR feeds directly into the Talent Operating System (Doc 4). The A/B/C grading system, PIPs, career tracks, and SSG hiring filter all serve this objective.</em>
+      </div>
+    </div>
+    <div class="cascade-connector"></div>
+
+    <!-- Level 4: Venture OKRs -->
+    <div class="cascade-level">
+      <div class="cascade-bar" onclick="toggleCascade(this)">
+        <h4>&#128640; Venture OKRs (Aligned to Alpha Business OKR)</h4>
         <span class="cascade-owner">VGL | Quarterly</span>
       </div>
       <div class="cascade-detail">
-        <strong>Pre-PMF Example:</strong> O: Validate product-market fit in target segment | KR1: 100+ qualified interviews | KR2: 30%+ feature adoption from pilot | KR3: 3 committed design partners<br>
-        <strong>Post-PMF Example:</strong> O: Scale from $500K to $2M ARR | KR1: 20% MoM MRR growth | KR2: Reduce CAC by 15% | KR3: NRR to 110%<br>
-        <strong>Key Principle:</strong> Pre-PMF ventures focus on discovery velocity, NOT revenue.
+        <strong style="color:var(--text)">Venture OKRs differ by stage:</strong>
+        <div class="okr-obj" style="margin-top:0.75rem">
+          <strong>Stage 0-1 (Ideation): Discovery Velocity</strong>
+          <div class="kr">O: Complete Ideation Protocol and validate wedge hypothesis</div>
+          <div class="kr">KR1: Founder Intake (Phase 1) completed in 2 weeks</div>
+          <div class="kr">KR2: GTM Verification (Phase 2) with ECP scorecard completed in week 3</div>
+          <div class="kr">KR3: Validation Handoff Card signed off</div>
+        </div>
+        <div class="okr-obj">
+          <strong>Stage 2 (Validation): Signal Collection</strong>
+          <div class="kr">O: Secure 3+ LOIs and prove willingness to pay</div>
+          <div class="kr">KR1: Wynter clarity score &gt;3.5</div>
+          <div class="kr">KR2: 15-20 structured interviews with pricing data</div>
+          <div class="kr">KR3: 3+ signed LOIs from ICP-matching prospects</div>
+          <div class="kr">KR4: Ad CTR &gt;1.5% from target ICP</div>
+        </div>
+        <div class="okr-obj">
+          <strong>Stage 3-4 (MVP/PMF): Revenue & Retention</strong>
+          <div class="kr">O: Achieve product-market fit signals</div>
+          <div class="kr">KR1: First paying customers acquired</div>
+          <div class="kr">KR2: Path to $20K MRR within 12-20 months</div>
+          <div class="kr">KR3: Week-4 retention &gt;40%, NRR &gt;100%</div>
+        </div>
       </div>
     </div>
     <div class="cascade-connector"></div>
+
+    <!-- Level 5: GTM & Engineering -->
     <div class="cascade-level">
       <div class="cascade-bar" onclick="toggleCascade(this)">
-        <h4>Level 3: Pod OKRs</h4>
-        <span class="cascade-owner">Pod Lead | Monthly</span>
+        <h4>&#128736; GTM & Engineering OKRs</h4>
+        <span class="cascade-owner">GTM Lead / Tech Lead | Quarterly</span>
       </div>
       <div class="cascade-detail">
-        <strong>Broken into channel-specific KPIs:</strong> SEO (organic traffic, keyword rankings), Content (pieces published, engagement), Social (follower growth, engagement rate), Creative (assets delivered on-time, quality score), Performance Marketing (ROAS, CPA, conversion rate).<br>
-        <strong>Each pod member knows their weekly contribution target.</strong>
+        <div class="okr-obj">
+          <strong>GTM (inherits from Venture OKR)</strong>
+          <div class="kr">O: Drive venture stage advancement through GTM execution</div>
+          <div class="kr">KR1: Channel experiments running for each assigned venture</div>
+          <div class="kr">KR2: Campaign governance tiers followed (100% compliance)</div>
+          <div class="kr">KR3: OKR contribution documented per team member weekly</div>
+        </div>
+        <div class="okr-obj">
+          <strong>Engineering (inherits from Venture OKR)</strong>
+          <div class="kr">O: Ship product milestones aligned to stage gate criteria</div>
+          <div class="kr">KR1: Sprint velocity at target pace for current stage</div>
+          <div class="kr">KR2: Zero critical bugs open for &gt;48 hours</div>
+          <div class="kr">KR3: MVP shipped by Stage 3 gate deadline</div>
+        </div>
       </div>
     </div>
     <div class="cascade-connector"></div>
+
+    <!-- Level 6: VGL / InV Pod -->
     <div class="cascade-level">
       <div class="cascade-bar" onclick="toggleCascade(this)">
-        <h4>Level 4: Individual OKRs</h4>
-        <span class="cascade-owner">Pod Member | Monthly</span>
+        <h4>&#127793; VGL / I&V Pod OKRs</h4>
+        <span class="cascade-owner">VGL / I&V Lead | Monthly</span>
       </div>
       <div class="cascade-detail">
-        <strong>Day-1 Scorecard:</strong> Every person gets a one-page document showing exactly what they're accountable for, how they'll be measured, and what success looks like.<br>
-        <strong>Example (Content Writer):</strong> O: Drive organic acquisition for Venture X | KR1: 8 blog posts/month (quality score 8+) | KR2: 15% traffic growth | KR3: 3 lead magnets with 5%+ conversion.
+        <div class="okr-obj">
+          <strong>VGL (inherits Venture OKRs as their main OKRs)</strong>
+          <div class="kr">The VGL's OKRs ARE the Venture OKRs. They own stage advancement.</div>
+          <div class="kr">Additional: Pod health (attendance, compliance, velocity), stakeholder comms, monthly venture report submitted on time</div>
+        </div>
+        <div class="okr-obj">
+          <strong>I&V Pod (inherits from business OKR)</strong>
+          <div class="kr">O: Process ventures through Ideation and Validation protocols at speed</div>
+          <div class="kr">KR1: Ideation Protocol completed within 2-3 weeks per venture</div>
+          <div class="kr">KR2: Validation Protocol completed within 4-6 weeks per venture</div>
+          <div class="kr">KR3: Evidence quality score of 8/10+ from CLT review per venture</div>
+        </div>
+        <em>VGL/I&V Pod OKRs trickle down to their team members as individual contribution targets.</em>
       </div>
     </div>
     <div class="cascade-connector"></div>
+
+    <!-- Level 7: Hub Lead OKRs -->
     <div class="cascade-level">
       <div class="cascade-bar" onclick="toggleCascade(this)">
-        <h4>Level 5: Hub Leader OKRs</h4>
+        <h4>&#9733; Hub Lead OKRs (Quality + Cross-Learning)</h4>
         <span class="cascade-owner">Hub Lead | Quarterly</span>
       </div>
       <div class="cascade-detail">
-        <strong>Quality + Capability metrics:</strong> Hub leads own quality standards across ALL pods, not headcount.<br>
-        <strong>Example (Content Hub):</strong> O: Establish content excellence across portfolio | KR1: 90%+ posts meeting quality rubric | KR2: 100% of content team trained on AI tools | KR3: Average time-to-publish reduced by 30%.<br>
-        <strong>Monthly review with Bravo. Quarterly scorecard.</strong>
+        <div class="okr-obj">
+          <strong>Hub Lead OKR (same format, different per hub function)</strong>
+          <div class="kr">O: Elevate [function] quality across the entire portfolio and develop the team</div>
+          <div class="kr">KR1: 0.1x improvement in unit metric ratios per week (e.g., CTR, engagement rate, organic traffic per post)</div>
+          <div class="kr">KR2: Monthly cross-venture knowledge share session hosted (wins + failures)</div>
+          <div class="kr">KR3: Playbook v2 published incorporating learnings from all ventures</div>
+          <div class="kr">KR4: 100% of hub team trained on latest trends, tools, and hacks quarterly</div>
+          <div class="kr">KR5: A/B/C grading input submitted for all hub team members on time</div>
+        </div>
+        <strong style="color:var(--accent2);font-size:0.85rem">Hub Lead Tier Responsibilities:</strong>
+        <div style="margin-top:0.5rem">
+          <strong style="color:var(--green)">Tier 1 (Always-On):</strong> Keep check only. Guide the team for incremental improvement (0.1x lift in unit metrics per week). Team executes autonomously.<br>
+          <strong style="color:var(--amber)">Tier 2 (Tactical):</strong> Review and add value if required. Hub Lead validates campaign approach and helps optimize before launch.<br>
+          <strong style="color:var(--red)">Tier 3 (Strategic):</strong> Hub Lead drives and builds the campaign. Strategy, execution plan, and quality standards are set by the Hub Lead, trickling down from the venture's specific OKRs.<br><br>
+          <strong style="color:var(--text)">Cross-Learning Mandate:</strong> If a Hub Lead (e.g., Mahsa for Social Media) sees a good hack applied by her employee on Zamanat, she must build a playbook from it so other pods learn. Same for failures. Hub Leads share wins, failures, trends, and latest hacks across all ventures constantly.
+        </div>
       </div>
     </div>
   </div>
@@ -415,7 +636,7 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
 <section id="campaigns">
   <div class="section-badge fade-in">Pillar 3</div>
   <h2 class="fade-in">Campaign Governance: Three Tiers</h2>
-  <p class="section-desc fade-in">Not all work is equal. A routine social post and a product launch should NOT go through the same process. Three tiers, three approval chains, three quality standards.</p>
+  <p class="section-desc fade-in">Not all work is equal. A routine social post and a product launch should NOT go through the same process. Three tiers, three levels of Hub Lead involvement, three quality standards.</p>
 
   <div class="tier-grid fade-in">
     <div class="tier-card">
@@ -426,6 +647,7 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
       <div class="tier-body">
         <div class="tier-item"><span class="tier-label">Examples</span> Routine social posts, blog posts, email nurtures, SEO content</div>
         <div class="tier-item"><span class="tier-label">Executes</span> Pod member autonomously from narrative playbook</div>
+        <div class="tier-item"><span class="tier-label">Hub Lead</span> Keep check only. Guide for 0.1x improvement in unit metrics per week</div>
         <div class="tier-item"><span class="tier-label">Approves</span> Self-approval or pod lead peer review</div>
         <div class="tier-item"><span class="tier-label">Turnaround</span> Same day</div>
         <div class="tier-item"><span class="tier-label">Quality</span> Brand guidelines compliance check</div>
@@ -438,27 +660,52 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
       </div>
       <div class="tier-body">
         <div class="tier-item"><span class="tier-label">Examples</span> Feature launches, seasonal campaigns, channel experiments, case studies</div>
-        <div class="tier-item"><span class="tier-label">Plans</span> Pod member creates plan</div>
-        <div class="tier-item"><span class="tier-label">Reviews</span> Hub Lead approves within 1 day</div>
+        <div class="tier-item"><span class="tier-label">Plans</span> Pod member creates plan, VGL reviews</div>
+        <div class="tier-item"><span class="tier-label">Hub Lead</span> Reviews and adds value if required. Validates approach and optimizes.</div>
+        <div class="tier-item"><span class="tier-label">Approves</span> Hub Lead approves within 1 day</div>
         <div class="tier-item"><span class="tier-label">Turnaround</span> 3 business days</div>
-        <div class="tier-item"><span class="tier-label">Quality</span> Brand + product launch readiness + analytics setup</div>
+        <div class="tier-item"><span class="tier-label">Quality</span> Brand + product readiness + analytics setup</div>
       </div>
     </div>
     <div class="tier-card">
       <div class="tier-header">
         <div class="tier-name">Tier 3: Strategic</div>
-        <div class="tier-subtitle">Full Collaborative</div>
+        <div class="tier-subtitle">Hub Lead Driven</div>
       </div>
       <div class="tier-body">
         <div class="tier-item"><span class="tier-label">Examples</span> Product launches, rebrand, major PR, conference sponsorship</div>
-        <div class="tier-item"><span class="tier-label">Plans</span> VGL + Hub Leads + Echo collaborative planning session</div>
+        <div class="tier-item"><span class="tier-label">Plans</span> Hub Lead drives strategy. Builds the campaign plan aligned to venture OKRs.</div>
+        <div class="tier-item"><span class="tier-label">Hub Lead</span> Owns end-to-end. Sets quality standards. Trickles targets down from venture OKRs.</div>
         <div class="tier-item"><span class="tier-label">Approves</span> Bravo signs off. Alpha informed.</div>
         <div class="tier-item"><span class="tier-label">Turnaround</span> 1-2 weeks planning</div>
         <div class="tier-item"><span class="tier-label">Quality</span> Full audit: brand, legal, ROI projection, competitive positioning</div>
       </div>
     </div>
   </div>
-  <p class="fade-in" style="color:var(--muted);font-size:0.9rem;text-align:center;margin-top:1rem"><strong style="color:var(--text)">Rule:</strong> Pre-validation ventures (Stage 0-2) should not run Tier 3 campaigns. Focus on validation, not marketing.</p>
+
+  <div class="hub-responsibility fade-in">
+    <h3>&#128218; Hub Lead Cross-Learning Mandate</h3>
+    <div class="hub-resp-grid">
+      <div class="hub-resp-item">
+        <h4>Share Wins Across Ventures</h4>
+        <p>When a hub team member discovers a hack or tactic that works on one venture, the Hub Lead must document it into a playbook so all pods across all ventures can learn and replicate.</p>
+      </div>
+      <div class="hub-resp-item">
+        <h4>Share Failures Transparently</h4>
+        <p>Failures are equally valuable. If a tactic fails on Venture X, all pods should know before they repeat the same mistake on Venture Y. Hub Lead owns this communication.</p>
+      </div>
+      <div class="hub-resp-item">
+        <h4>Latest Trends & Hacks</h4>
+        <p>Hub Leads are responsible for constantly pushing the latest industry learning, tools, trends, and hacks to their team. Monthly cross-venture knowledge share sessions are mandatory.</p>
+      </div>
+      <div class="hub-resp-item">
+        <h4>Team Development</h4>
+        <p>Hub Leads own A/B/C grading input for their function. They identify upgrade paths, training gaps, and mentor B-grade players toward A-grade. C-grade players get coached or exited.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="fade-in" style="color:var(--muted);font-size:0.9rem;text-align:center;margin-top:1.5rem"><strong style="color:var(--text)">Rule:</strong> Pre-validation ventures (Stage 0-2) should not run Tier 3 campaigns. Focus on validation, not marketing.</p>
 </section>
 
 <!-- ORG STRUCTURE -->
@@ -504,7 +751,7 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
 <section id="meetings">
   <div class="section-badge fade-in">Pillar 5</div>
   <h2 class="fade-in">Meeting Architecture</h2>
-  <p class="section-desc fade-in">Every meeting has a purpose, a duration cap, a required output, and an owner. No one exceeds 8 hours/week in meetings. Information flows upward: daily feeds weekly, weekly feeds bi-weekly, bi-weekly feeds monthly.</p>
+  <p class="section-desc fade-in">Every meeting has a purpose, a duration cap, a required output, and an owner. No one exceeds 8 hours/week in meetings.</p>
 
   <div class="meeting-timeline fade-in">
     <div class="meeting-item">
@@ -658,100 +905,257 @@ footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;b
 </div>
 
 <script>
-// Stage data for modals
-const stages = [
-  {
-    name: "Stage 0: Idea Intake",
-    color: "#8b5cf6",
-    entry: ["Founder(s) pass Alpha's founder assessment","Problem is real (customer interviews, not desk research)","Market size > $500M addressable","No legal, IP, or founder conflict issues","Founder commits 40+ hours/week minimum"],
-    exit: ["Can articulate Problem > Customer > Solution in <30 seconds","5-10 customer conversations completed (problem interviews)","Initial market map (TAM/SAM/SOM)","Co-founder identified or committed path","Product intuition (rough wireframes, NOT code)"],
-    time: "2-4 weeks (hard stop at 4 weeks)",
-    team: "Founder(s) only. No DL staff allocation.",
-    budget: "$0-5K from discretionary fund (one-time)",
-    kill: "TAM < $300M, founder loses conviction, founder can't commit 40hrs/week",
-    decides: "Alpha decides, Bravo consulted"
-  },
-  {
-    name: "Stage 1: Ideation (InV Protocol Phase 1)",
-    color: "#3b82f6",
-    entry: ["Cleared Stage 0 gate","Co-founder(s) formally committed","Problem validated with 5+ interviews","Initial product hypothesis documented","Alpha assigns Venture Godparent (VGL)"],
-    exit: ["15-20 problem interviews completed, patterns identified","Product spec drafted (what we're building and why)","Tech architecture sketched (no code required yet)","Founder skill gaps identified","3-month runway budget drafted ($50-150K)","Founder scorecard: Leadership 8/10+, Coachability 8/10+"],
-    time: "6-12 weeks (hard gate at 12 weeks)",
-    team: "I&V Pod (Bravo + 2 researchers). Founding team (2-3). 1-2 junior contractors.",
-    budget: "$50-150K (founder salary draw + contractors). 20% Hub chargeback.",
-    kill: "Founder team conflict, interviews plateau at 12 with no insights, can't articulate differentiation",
-    decides: "VGL recommends, Alpha decides, Bravo + Charlie consulted"
-  },
-  {
-    name: "Stage 2: Validation (InV Protocol Phase 2)",
-    color: "#06b6d4",
-    entry: ["Cleared Stage 1 gate","15+ customer interviews with validation","Product roadmap (6-month)","Team expanded to 2-3","Budget secured for 6-month runway"],
-    exit: ["3+ LOIs or strong intent signals from target customers","Wynter message test score > 3.5/5.0 (clarity + relevance)","15-20 structured 'Say' interviews with pricing validation","Landing page live with measurable traction","MVB (Minimum Viable Brand) created","Ad CTR > 1.5% from target ICP"],
-    time: "5-8 weeks (InV Protocol Phase 2). Hard gate at 16 weeks.",
-    team: "I&V Pod + prototype engineering. VGL at 20% allocation. No full pod yet.",
-    budget: "$100-250K for 6-month runway. Includes validation ad spend ($500-2K).",
-    kill: "<10 customer signals at 16 weeks, founder distracted by fundraising, economic model reveals TAM < $300M",
-    decides: "Alpha + VGL + Bravo + Charlie (1-hour gate meeting)"
-  },
-  {
-    name: "Stage 3: MVP Build",
-    color: "#f59e0b",
-    entry: ["Cleared Stage 2 validation gate","3+ LOIs / design partners committed","MVP feature list locked (5-7 core features)","Engineering team hired and onboarded","Financial model v1 with unit economics"],
-    exit: ["MVP shipped and in hands of design partners","First paying customers (any amount)","Activation rate > 30% for pilot users","Retention signal (week-4 retention > 40%)","Sales process documented (even if founder-led)","$20K MRR or clear path within 90 days"],
-    time: "8-12 weeks. Hard gate at 20 weeks.",
-    team: "Lean Pod (5-6): VGL + 2-3 engineers + 1-2 GTM (content/growth). First pod assigned.",
-    budget: "$250K-750K. Engineering salaries, infrastructure, initial go-to-market spend.",
-    kill: "No revenue signal at 20 weeks, product fundamentally doesn't work, design partners churn",
-    decides: "VGL presents, Alpha decides, Bravo + Charlie consulted"
-  },
-  {
-    name: "Stage 4: Product-Market Fit",
-    color: "#f97316",
-    entry: ["Cleared Stage 3 gate","First paying customers acquired","MVP live with measurable traction","Sales process exists (even if rough)","Unit economics hypothesis testable"],
-    exit: ["$20K MRR achieved (the PMF gate)","LTV/CAC > 3x","Repeatable sales motion (not just founder-led)","Net Revenue Retention > 100%","Clear ICP validated with 50+ customers","Channel economics proven for 2+ channels"],
-    time: "12-24 months. Quarterly reviews.",
-    team: "Full Pod (8-10): VGL + full engineering + full GTM pod + hub support activated.",
-    budget: "$750K-2M. Full team costs, marketing spend, tool stack.",
-    kill: "Traction plateau for 3+ months, retention cliff, founder departure, unit economics broken",
-    decides: "Alpha quarterly review with full data package"
-  },
-  {
-    name: "Stage 5: Growth & Scale",
-    color: "#22c55e",
-    entry: ["Passed PMF gate ($20K+ MRR, LTV/CAC > 3x)","Repeatable sales motion proven","Clear expansion path (new ICPs, geographies, products)","Team capable of operating semi-autonomously"],
-    exit: ["Series A readiness or self-sustaining profitability","$100K+ MRR","Team fully autonomous","Playbook documented for DL institutional knowledge"],
-    time: "24+ months. Ongoing.",
-    team: "Full Pod + Growth resources. Dedicated engineering. All hub support.",
-    budget: "$2M-5M+. Full operational budget. Performance marketing at scale.",
-    kill: "Market shift makes product irrelevant, cannot achieve profitability path, better acquisition opportunity",
-    decides: "Alpha + Board for exit/continuation decisions"
-  }
-];
-
 function openModal(idx) {
-  const s = stages[idx];
-  document.getElementById('modalBody').innerHTML = `
-    <h3 style="color:${s.color}">${s.name}</h3>
+  let html = '';
+  if (idx === 0) {
+    html = buildStage0Modal();
+  } else if (idx === 1) {
+    html = buildStage1Modal();
+  } else if (idx === 2) {
+    html = buildStage2Modal();
+  }
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function buildStage0Modal() {
+  return `
+    <h3 style="color:#8b5cf6">Stage 0: Idea Intake</h3>
     <div class="meta-grid">
-      <div class="meta-item"><div class="meta-label">Max Duration</div><div class="meta-value">${s.time}</div></div>
-      <div class="meta-item"><div class="meta-label">Budget Envelope</div><div class="meta-value">${s.budget}</div></div>
-      <div class="meta-item"><div class="meta-label">Team Composition</div><div class="meta-value" style="font-size:0.85rem">${s.team}</div></div>
-      <div class="meta-item"><div class="meta-label">Who Decides</div><div class="meta-value" style="font-size:0.85rem">${s.decides}</div></div>
+      <div class="meta-item"><div class="meta-label">Max Duration</div><div class="meta-value">1-2 weeks</div></div>
+      <div class="meta-item"><div class="meta-label">Budget</div><div class="meta-value">$0</div></div>
+      <div class="meta-item"><div class="meta-label">Team</div><div class="meta-value">Co-Founder(s) only</div></div>
+      <div class="meta-item"><div class="meta-label">Who Decides</div><div class="meta-value">Alpha decides, Bravo consulted</div></div>
     </div>
     <div class="criteria-section">
       <h4 style="color:#22c55e">Entry Criteria</h4>
-      <ul class="criteria-list">${s.entry.map(e=>`<li>${e}</li>`).join('')}</ul>
+      <ul class="criteria-list">
+        <li>Co-Founder passes qualitative DNA assessment (Ownership, Domain, System, Leadership)</li>
+        <li>Problem is real (customer interviews, not desk research)</li>
+        <li>Market size > $500M addressable</li>
+        <li>No legal, IP, or founder conflict issues</li>
+        <li>Co-Founder commits 40+ hours/week minimum</li>
+      </ul>
     </div>
     <div class="criteria-section">
-      <h4 style="color:#3b82f6">Exit Criteria (Gate Requirements)</h4>
-      <ul class="criteria-list">${s.exit.map(e=>`<li>${e}</li>`).join('')}</ul>
+      <h4 style="color:#3b82f6">Exit Criteria</h4>
+      <ul class="criteria-list">
+        <li>Can articulate Problem > Customer > Solution in <30 seconds</li>
+        <li>5-10 customer conversations completed (problem interviews)</li>
+        <li>Initial market map (TAM/SAM/SOM)</li>
+        <li>Co-founder identified or committed path</li>
+        <li>Product intuition (rough wireframes, NOT code)</li>
+      </ul>
     </div>
     <div class="criteria-section">
       <h4 style="color:#ef4444">Kill Criteria</h4>
-      <ul class="criteria-list"><li>${s.kill}</li></ul>
+      <ul class="criteria-list">
+        <li>Co-Founder fails DNA check (see Co-Founder Qualification above)</li>
+        <li>TAM < $300M or market is "Ghost" (no addressable accounts found)</li>
+        <li>Founder loses conviction or can't commit 40hrs/week</li>
+        <li>Cannot articulate differentiation vs. status quo after 2 weeks</li>
+      </ul>
     </div>
   `;
-  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function buildStage1Modal() {
+  return `
+    <h3 style="color:#3b82f6">Stage 1: Ideation (InV Protocol Phase 1)</h3>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">Max Duration</div><div class="meta-value">2-3 weeks</div></div>
+      <div class="meta-item"><div class="meta-label">Budget</div><div class="meta-value">$0</div></div>
+      <div class="meta-item"><div class="meta-label">Team</div><div class="meta-value">I&V Pod + Co-Founder</div></div>
+      <div class="meta-item"><div class="meta-label">Who Decides</div><div class="meta-value">Bravo (CMO/GTM Lead) owns protocol</div></div>
+    </div>
+
+    <div class="phase-tag">PHASE 1: FOUNDER INTAKE</div>
+    <div class="framework-section">
+      <h5>6-Section Founder Intake</h5>
+      <div class="step-grid">
+        <div class="step-item"><strong>1. Core Thesis</strong> What are we building, why it matters, specific problem, solution in one sentence, Why Now?</div>
+        <div class="step-item"><strong>2. Market & Sizing</strong> Category definition, specific niche/wedge, market size intuition ($10M or $1B?)</div>
+        <div class="step-item"><strong>3. The Customer (ICP)</strong> Fire-hair customer, who signs the check, purchase trigger, prosumers</div>
+        <div class="step-item"><strong>4. Competition</strong> Status quo, incumbents, the "Z" differentiator</div>
+        <div class="step-item"><strong>5. Initial Wedge</strong> UVP, reason to believe, proprietary tech, trust signals</div>
+        <div class="step-item"><strong>6. Mechanics & Risks</strong> Pricing intuition, killer regulations, major dependencies</div>
+      </div>
+    </div>
+
+    <div class="criteria-section">
+      <h4 style="color:#f59e0b">GATE 0: Founder Intake Quality Check</h4>
+      <ul class="criteria-list">
+        <li>All 6 sections filled with specific (not vague) answers</li>
+        <li>Problem and Solution are clearly distinct (not circular)</li>
+        <li>"Why Now" cites an external change, not just "we had the idea"</li>
+        <li>At least one named competitor or status quo identified</li>
+        <li>UVP and Differentiator ("Z") are not the same sentence rephrased</li>
+      </ul>
+    </div>
+
+    <div class="phase-tag">PHASE 2: GTM VERIFICATION & STRATEGY</div>
+    <div class="framework-section">
+      <h5>10-Step GTM Verification</h5>
+      <div class="step-grid">
+        <div class="step-item"><strong>Step 0: Category Definition</strong> Name the category, list 5-8 driver products, identify driver features & North-Star product</div>
+        <div class="step-item"><strong>Step 1: Competitive Landscape</strong> Sanity check (500+ accounts?), Dunford analysis, direct competitor deep-dive, feature heatmap (1-5 scoring)</div>
+        <div class="step-item"><strong>Step 2: Wedge Hypothesis</strong> Differentiated capability "Z", Z-centric problem, who cares most, wedge canvas + qualifiers (Painkiller? Differentiator? Provable?)</div>
+        <div class="step-item"><strong>Step 2b: Product Identity</strong> Full feature list, key features, unique features, proprietary tech verification</div>
+        <div class="step-item"><strong>Step 3: ECP Generation</strong> Generate 3 hypotheses, score via 8-criterion scorecard (Pain, Urgency, WTP, Addressability, CAC, Competition, Time-to-Value, Expansion)</div>
+        <div class="step-item"><strong>Step 4: Market Sizing</strong> Bottom-up (Target Accounts x ARPA x Penetration), Top-down (Analyst SAM), Reality Ratio check (0.5-2.0 = PASS)</div>
+        <div class="step-item"><strong>Step 5: High-Fidelity ICP</strong> Firmographics, technographics, triggers, psychographics, disqualifiers + audience segmentation (Users/Buyers/Prosumers)</div>
+        <div class="step-item"><strong>Step 6: Friction Assessment</strong> Integration, compliance, change management severity + mitigation plans</div>
+        <div class="step-item"><strong>Steps 7-8: Culture & Comms</strong> Culture mapping, KOL/connector identification, brand positioning, human truth, storytelling foundations, TOV</div>
+        <div class="step-item"><strong>Steps 9-10: Journey & Decision</strong> Customer journey hypothesis (Awareness > Consideration > Evaluation > Adoption), final decision memo, Validation Handoff Card</div>
+      </div>
+    </div>
+
+    <div class="criteria-section">
+      <h4 style="color:#22c55e">Entry Criteria (= Stage 0 Exit Criteria)</h4>
+      <ul class="criteria-list">
+        <li>Stage 0 gate cleared: Alpha + Bravo approved advancement</li>
+        <li>Can articulate Problem &gt; Customer &gt; Solution in &lt;30 seconds</li>
+        <li>5-10 customer conversations completed (problem interviews, not desk research)</li>
+        <li>Initial market map documented (TAM/SAM/SOM)</li>
+        <li>Co-founder identified or committed path confirmed</li>
+        <li>Product intuition documented (rough wireframes, NOT code)</li>
+      </ul>
+    </div>
+    <div class="criteria-section">
+      <h4 style="color:#3b82f6">Exit Criteria (Validation Handoff Card signed)</h4>
+      <ul class="criteria-list">
+        <li>Gate 0 Founder Intake Quality Check passed</li>
+        <li>Category defined with driver products and features mapped</li>
+        <li>Competitive landscape analyzed (Dunford + feature heatmap)</li>
+        <li>Wedge hypothesis scored and validated (Painkiller + Differentiator + Provable)</li>
+        <li>#1 ECP selected via 8-criterion scorecard</li>
+        <li>Market sizing done bottom-up AND top-down with Reality Ratio PASS (0.5-2.0)</li>
+        <li>High-fidelity ICP defined with audience segmentation</li>
+        <li>Communication foundations set (positioning, human truth, TOV, brand/product story)</li>
+        <li>Customer journey hypothesis mapped</li>
+        <li>Validation Handoff Card completed: North Star Metric, Riskiest Assumption, Budget, Communication Inputs</li>
+      </ul>
+    </div>
+    <div class="criteria-section">
+      <h4 style="color:#ef4444">Kill Criteria</h4>
+      <ul class="criteria-list">
+        <li>Gate 0 Founder Intake Quality Check fails (vague answers, circular logic)</li>
+        <li>Cannot identify 500+ addressable accounts (market is "Ghost")</li>
+        <li>No clear differentiator "Z" after competitive deep-dive</li>
+        <li>Reality Ratio > 2.0 (analyst market doesn't match operational reality) or < 0.5 (underpriced)</li>
+        <li>ECP scorecard: all candidates score below 60/100</li>
+        <li>Co-Founder alignment breaks down (disagree on wedge, ICP, or pricing)</li>
+      </ul>
+    </div>
+  `;
+}
+
+function buildStage2Modal() {
+  return `
+    <h3 style="color:#06b6d4">Stage 2: Validation (InV Protocol Phase 2)</h3>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">Max Duration</div><div class="meta-value">4-6 weeks</div></div>
+      <div class="meta-item"><div class="meta-label">Budget</div><div class="meta-value">$10,000 (signal testing)</div></div>
+      <div class="meta-item"><div class="meta-label">Team</div><div class="meta-value">I&V Pod. VGL optional, not recommended</div></div>
+      <div class="meta-item"><div class="meta-label">Who Decides</div><div class="meta-value">GTM Venture Lead owns protocol</div></div>
+    </div>
+
+    <div class="week-tag">WEEK 1</div><span style="color:var(--text);font-weight:600;font-size:0.9rem">Message, Pricing & Desirability</span>
+    <div class="framework-section">
+      <h5>Message House + Wynter Test + Pricing</h5>
+      <div class="step-grid">
+        <div class="step-item"><strong>Message House (Dunford)</strong> Beachhead persona, bleeding problem, human truth, core claim headline, 3 value pillars with proof, killer offer (free audit/beta/pilot)</div>
+        <div class="step-item"><strong>Wynter Test</strong> Submit Core Claim + Pillars to B2B panel. Target: Clarity >3.5/5, Relevance >3.5/5. If <3.5, STOP and rewrite.</div>
+        <div class="step-item"><strong>Pricing Hypothesis</strong> Competitor price audit, select model (Tiered + Usage recommended for AI B2B), define value metric, set "Goldilocks" testing price (10-20% of value created)</div>
+        <div class="step-item"><strong>"Say" Interviews (15-20)</strong> Part A: Pain Score (target 70%+ rate 4-5/5). Part B: Solution Fit (show 1-page concept). Part C: Van Westendorp pricing (Too Expensive / Too Cheap / Bargain / Worth It)</div>
+      </div>
+      <p style="margin-top:0.5rem"><strong>Competitor Intel:</strong> Analyze competitor message house, communication pillars, TOV, value props, customer review sentiment (positive/neutral/negative %).</p>
+    </div>
+
+    <div class="week-tag">WEEK 2</div><span style="color:var(--text);font-weight:600;font-size:0.9rem">Campaign Infrastructure</span>
+    <div class="framework-section">
+      <h5>Build the Smoke Test Engine</h5>
+      <div class="step-grid">
+        <div class="step-item"><strong>Minimum Viable Brand</strong> Logo (wordmark only), colors (1 primary + 1 secondary + 1 bg), typography (1 header + 1 body), visual hook. 48-hour Style Tile, NOT a brand book.</div>
+        <div class="step-item"><strong>Landing Page Wireframe</strong> Hero (core claim + email capture), 3 value pillar sections with proof, trust signals, founder bio/social proof. Build in Lovable or equivalent.</div>
+        <div class="step-item"><strong>Brand Consistency Check</strong> Verify positioning matches Ideation Step 8. TOV reflected in all copy. Human Truth in Hero section.</div>
+        <div class="step-item"><strong>Compliance Track (Parallel)</strong> Advisory letter requested? SOC2/GDPR roadmap defined? Shariah compliance if relevant?</div>
+      </div>
+    </div>
+
+    <div class="week-tag">WEEK 3</div><span style="color:var(--text);font-weight:600;font-size:0.9rem">Launch & Signal ("DO" Data)</span>
+    <div class="framework-section">
+      <h5>Drive Traffic, Measure Intent</h5>
+      <div class="step-grid">
+        <div class="step-item"><strong>Launch Checklist</strong> GA4/Pixel installed, form connected to CRM, 100 DMs/emails queued, ads live ($500 budget), KOL outreach (top 3 connectors)</div>
+        <div class="step-item"><strong>Channel Strategy</strong> Allocate budget by customer journey stage: Awareness (problem content), Consideration (solution content), Evaluation (proof content)</div>
+        <div class="step-item"><strong>Signal Tracking</strong> Daily log: Channel > Spend > Impressions > Clicks > CTR (target >1.5%) > Leads/Demos (target >3%)</div>
+        <div class="step-item"><strong>Competitor Ad Intel</strong> Map competitor primary channels, core offers, target personas, funnel stage focus, creative angles</div>
+      </div>
+    </div>
+
+    <div class="week-tag">WEEK 4</div><span style="color:var(--text);font-weight:600;font-size:0.9rem">Commitment ("PAY" Data)</span>
+    <div class="framework-section">
+      <h5>Convert Demos into LOIs</h5>
+      <p><strong>Demo Format:</strong> Founder-led call (30 min) with slide deck or Figma prototype showing the "Z".</p>
+      <p><strong>The Closing Question:</strong> "We are selecting 5 partners for the Q1 Pilot. If we deliver [Z] at $[LOI Price], will you sign this LOI?"</p>
+      <p><strong>Commitment Tracker:</strong> Prospect Name > Demo Date > Interest Level (H/M/L) > LOI Signed? > Pilot Deposit?</p>
+    </div>
+
+    <div class="week-tag">WEEK 5-6</div><span style="color:var(--text);font-weight:600;font-size:0.9rem">The Gate (GO / NO-GO)</span>
+    <div class="framework-section">
+      <h5>Evidence Summary & Verdict</h5>
+      <div class="step-grid">
+        <div class="step-item"><strong>1. SAY (Pain)</strong> Interview Pain Score > 70% High</div>
+        <div class="step-item"><strong>2. MESSAGE</strong> Wynter Clarity > 3.5/5.0</div>
+        <div class="step-item"><strong>3. DO (Intent)</strong> Ad CTR > 1.5%</div>
+        <div class="step-item"><strong>4. PAY (Commitment)</strong> Signed LOIs >= 3</div>
+        <div class="step-item"><strong>5. TECH</strong> Compliance/Tech Check = Green</div>
+        <div class="step-item"><strong>VERDICT</strong> GREEN = MVP Build. YELLOW = Iterate 2 more weeks. RED = Kill/Pivot.</div>
+      </div>
+    </div>
+
+    <div class="criteria-section">
+      <h4 style="color:#22c55e">Entry Criteria (= Stage 1 Exit Criteria)</h4>
+      <ul class="criteria-list">
+        <li>Gate 0 Founder Intake Quality Check passed</li>
+        <li>Category defined with driver products and features mapped</li>
+        <li>Competitive landscape analyzed (Dunford + feature heatmap)</li>
+        <li>Wedge hypothesis scored and validated (Painkiller + Differentiator + Provable)</li>
+        <li>#1 ECP selected via 8-criterion scorecard</li>
+        <li>Market sizing done bottom-up AND top-down with Reality Ratio PASS (0.5-2.0)</li>
+        <li>High-fidelity ICP defined with audience segmentation</li>
+        <li>Communication foundations set (positioning, human truth, TOV, brand/product story)</li>
+        <li>Customer journey hypothesis mapped</li>
+        <li>Validation Handoff Card completed: North Star Metric, Riskiest Assumption, Budget, Communication Inputs</li>
+      </ul>
+    </div>
+    <div class="criteria-section">
+      <h4 style="color:#3b82f6">Exit Criteria (Definition of Done)</h4>
+      <ul class="criteria-list">
+        <li>Wynter test score > 3.5/5 for both Clarity and Relevance</li>
+        <li>15-20 structured "Say" interviews completed with Van Westendorp pricing data</li>
+        <li>3+ signed LOIs or strong commitment signals from ICP-matching prospects</li>
+        <li>Landing page live with measurable traction (Ad CTR > 1.5%)</li>
+        <li>MVB (Minimum Viable Brand) created and consistency-checked</li>
+        <li>Channel economics tested with at least 2 channels</li>
+        <li>Competitor message house and sentiment analysis completed</li>
+        <li>GO/NO-GO verdict delivered: GREEN (proceed to MVP) or RED (kill/pivot)</li>
+      </ul>
+    </div>
+    <div class="criteria-section">
+      <h4 style="color:#ef4444">Kill Criteria</h4>
+      <ul class="criteria-list">
+        <li>Wynter scores < 3.5 after 2 rewrites (message doesn't resonate)</li>
+        <li>Interview Pain Score < 70% (problem isn't painful enough)</li>
+        <li>Ad CTR < 1.5% across all tested channels (market doesn't care)</li>
+        <li>0-2 LOIs after full 5-week sprint (can't convert interest to commitment)</li>
+        <li>RED verdict at Week 5 evidence review</li>
+        <li>Van Westendorp reveals no viable price point (Too Cheap and Too Expensive overlap)</li>
+        <li>Founder distracted by fundraising or side projects during validation</li>
+      </ul>
+    </div>
+  `;
 }
 
 function closeModal(e) {
