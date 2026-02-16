@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SYSTEM | Disrupt Labs Operating Model</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0f1b2d;--blue:#1a3a5c;--accent:#3b82f6;--accent2:#60a5fa;
+--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;
+--bg:#0a0f1a;--card:#111827;--card2:#1e293b;--text:#e2e8f0;--muted:#94a3b8;
+--border:#334155;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between}
+nav .logo{font-weight:800;font-size:1.1rem;letter-spacing:2px;color:var(--accent)}
+nav .nav-links{display:flex;gap:0.5rem}
+nav .nav-links a{color:var(--muted);text-decoration:none;font-size:0.78rem;font-weight:500;padding:0.4rem 0.8rem;border-radius:6px;transition:all 0.3s;letter-spacing:0.5px;text-transform:uppercase}
+nav .nav-links a:hover,nav .nav-links a.active{color:#fff;background:rgba(59,130,246,0.15)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 50% 50%,rgba(59,130,246,0.08) 0%,transparent 50%);animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.5;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.hero h1{font-size:clamp(3rem,8vw,6rem);font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,#fff 0%,var(--accent2) 50%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem;position:relative}
+.hero .subtitle{font-size:clamp(1rem,2.5vw,1.5rem);color:var(--muted);font-weight:300;max-width:600px;margin-bottom:2.5rem}
+.hero .badge{display:inline-block;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:var(--accent2);padding:0.4rem 1.2rem;border-radius:999px;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:2rem}
+.scroll-hint{position:absolute;bottom:2rem;color:var(--muted);font-size:0.8rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* SECTIONS */
+section{padding:6rem 2rem;max-width:1200px;margin:0 auto;position:relative}
+section .section-badge{display:inline-block;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);padding:0.25rem 0.75rem;border-radius:999px;font-size:0.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem}
+section h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:0.5rem}
+section .section-desc{color:var(--muted);font-size:1.05rem;max-width:700px;margin-bottom:3rem}
+
+/* PROBLEM SECTION */
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.problem-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all 0.4s;cursor:default;position:relative;overflow:hidden}
+.problem-card:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 20px 40px rgba(239,68,68,0.1)}
+.problem-card .icon{width:48px;height:48px;background:rgba(239,68,68,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.problem-card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.5rem}
+.problem-card p{color:var(--muted);font-size:0.9rem;line-height:1.6}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin:3rem 0}
+.stat{text-align:center}
+.stat .num{font-size:2rem;font-weight:800;color:var(--accent)}
+.stat .label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:0.25rem}
+
+/* PIPELINE */
+.pipeline{display:flex;gap:0;margin:3rem 0;overflow-x:auto;padding-bottom:1rem}
+.stage-card{flex:1;min-width:160px;position:relative;cursor:pointer;transition:all 0.4s}
+.stage-card:hover{transform:translateY(-6px)}
+.stage-card .stage-header{padding:1rem;text-align:center;border-radius:12px 12px 0 0;position:relative}
+.stage-card:nth-child(1) .stage-header{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.stage-card:nth-child(2) .stage-header{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
+.stage-card:nth-child(3) .stage-header{background:linear-gradient(135deg,#06b6d4,#22d3ee)}
+.stage-card:nth-child(4) .stage-header{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+.stage-card:nth-child(5) .stage-header{background:linear-gradient(135deg,#f97316,#fb923c)}
+.stage-card:nth-child(6) .stage-header{background:linear-gradient(135deg,#22c55e,#4ade80)}
+.stage-card .stage-num{font-size:0.65rem;text-transform:uppercase;letter-spacing:2px;opacity:0.8}
+.stage-card .stage-name{font-size:1rem;font-weight:700;margin-top:0.25rem}
+.stage-card .stage-body{background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:1rem;font-size:0.8rem;color:var(--muted);min-height:160px}
+.stage-card .stage-body .detail{margin-bottom:0.5rem}
+.stage-card .stage-body .detail strong{color:var(--text);font-size:0.78rem}
+.stage-arrow{display:flex;align-items:center;padding:0 0.25rem;color:var(--muted);font-size:1.5rem;flex-shrink:0}
+
+/* STAGE DETAIL MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.active{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:2.5rem;position:relative}
+.modal .close-btn{position:absolute;top:1rem;right:1rem;background:var(--card2);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all 0.3s}
+.modal .close-btn:hover{background:var(--red);border-color:var(--red)}
+.modal h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem}
+.modal .criteria-section{margin-bottom:1.5rem}
+.modal .criteria-section h4{font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:0.75rem;font-weight:600}
+.modal .criteria-list{list-style:none;padding:0}
+.modal .criteria-list li{padding:0.5rem 0;border-bottom:1px solid rgba(51,65,85,0.5);font-size:0.9rem;color:var(--muted);display:flex;align-items:flex-start;gap:0.5rem}
+.modal .criteria-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:0.5rem;flex-shrink:0}
+.modal .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.modal .meta-item{background:var(--card2);border-radius:10px;padding:1rem}
+.modal .meta-item .meta-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:0.25rem}
+.modal .meta-item .meta-value{font-size:1rem;font-weight:600}
+
+/* OKR CASCADE */
+.cascade{display:flex;flex-direction:column;align-items:center;gap:0;margin:2rem 0}
+.cascade-level{width:100%;max-width:800px;position:relative}
+.cascade-bar{padding:1.25rem 2rem;border-radius:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all 0.3s}
+.cascade-bar:hover{transform:scale(1.02)}
+.cascade-bar h4{font-weight:700;font-size:1rem}
+.cascade-bar .cascade-owner{font-size:0.8rem;opacity:0.8;background:rgba(255,255,255,0.1);padding:0.2rem 0.8rem;border-radius:999px}
+.cascade-level:nth-child(1) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #2563eb}
+.cascade-level:nth-child(2) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #3b82f6;margin-left:3rem;margin-right:3rem}
+.cascade-level:nth-child(3) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #60a5fa;margin-left:6rem;margin-right:6rem}
+.cascade-level:nth-child(4) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #93c5fd;margin-left:9rem;margin-right:9rem}
+.cascade-level:nth-child(5) .cascade-bar{background:linear-gradient(90deg,#1e3a5f,#1a3a5c);border:1px solid #bfdbfe;margin-left:12rem;margin-right:12rem}
+.cascade-connector{width:2px;height:24px;background:var(--border);margin:0 auto}
+.cascade-detail{display:none;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-top:0.5rem;font-size:0.88rem;color:var(--muted);line-height:1.7}
+.cascade-detail.open{display:block}
+
+/* CAMPAIGN TIERS */
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0}
+.tier-card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all 0.4s}
+.tier-card:hover{transform:translateY(-4px)}
+.tier-card .tier-header{padding:1.5rem;text-align:center}
+.tier-card:nth-child(1) .tier-header{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.tier-card:nth-child(2) .tier-header{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.tier-card:nth-child(3) .tier-header{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.tier-card .tier-name{font-size:1.2rem;font-weight:700}
+.tier-card .tier-subtitle{font-size:0.8rem;opacity:0.85;margin-top:0.25rem}
+.tier-card .tier-body{padding:1.5rem}
+.tier-card .tier-body .tier-item{display:flex;gap:0.75rem;margin-bottom:0.75rem;font-size:0.85rem;color:var(--muted)}
+.tier-card .tier-body .tier-item .tier-label{font-weight:600;color:var(--text);min-width:70px;flex-shrink:0}
+
+/* MEETING ARCHITECTURE */
+.meeting-timeline{position:relative;padding-left:3rem;margin:2rem 0}
+.meeting-timeline::before{content:'';position:absolute;left:1rem;top:0;bottom:0;width:2px;background:var(--border)}
+.meeting-item{position:relative;margin-bottom:1.5rem;padding:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:all 0.3s}
+.meeting-item:hover{border-color:var(--accent);transform:translateX(4px)}
+.meeting-item::before{content:'';position:absolute;left:-2.35rem;top:1.5rem;width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.meeting-item .meeting-freq{font-size:0.7rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:600;margin-bottom:0.25rem}
+.meeting-item h4{font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.meeting-item .meeting-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.5rem}
+.meeting-item .meeting-meta span{font-size:0.78rem;color:var(--muted);background:var(--card2);padding:0.2rem 0.6rem;border-radius:6px}
+.meeting-item p{font-size:0.85rem;color:var(--muted)}
+
+/* ORG CHART */
+.org-chart{display:flex;flex-direction:column;align-items:center;gap:0;margin:2rem 0}
+.org-level{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.org-node{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;text-align:center;min-width:140px;transition:all 0.3s}
+.org-node:hover{border-color:var(--accent);transform:translateY(-3px)}
+.org-node.primary{border-color:var(--accent);background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(59,130,246,0.05))}
+.org-node .org-code{font-size:0.65rem;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-weight:700}
+.org-node .org-title{font-size:0.85rem;font-weight:600;margin-top:0.25rem}
+.org-node .org-reports{font-size:0.7rem;color:var(--muted);margin-top:0.25rem}
+.org-connector{width:2px;height:20px;background:var(--border);margin:0 auto}
+.org-hline{height:2px;background:var(--border);margin:0 2rem}
+
+/* TRANSITION TIMELINE */
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin:2rem 0}
+.timeline-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden}
+.timeline-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.timeline-card:nth-child(1)::before{background:var(--red)}
+.timeline-card:nth-child(2)::before{background:var(--amber)}
+.timeline-card:nth-child(3)::before{background:var(--accent)}
+.timeline-card:nth-child(4)::before{background:var(--green)}
+.timeline-card .phase-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:0.5rem}
+.timeline-card:nth-child(1) .phase-label{color:var(--red)}
+.timeline-card:nth-child(2) .phase-label{color:var(--amber)}
+.timeline-card:nth-child(3) .phase-label{color:var(--accent)}
+.timeline-card:nth-child(4) .phase-label{color:var(--green)}
+.timeline-card h4{font-size:1.1rem;font-weight:700;margin-bottom:0.75rem}
+.timeline-card ul{list-style:none;padding:0}
+.timeline-card ul li{font-size:0.85rem;color:var(--muted);padding:0.3rem 0;padding-left:1rem;position:relative}
+.timeline-card ul li::before{content:'';position:absolute;left:0;top:0.65rem;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+
+/* NORTH STAR */
+.north-star{background:linear-gradient(135deg,var(--navy),var(--blue));border:1px solid rgba(59,130,246,0.3);border-radius:20px;padding:3rem;text-align:center;margin:3rem 0;position:relative;overflow:hidden}
+.north-star::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse,rgba(59,130,246,0.1),transparent 60%)}
+.north-star h3{font-size:0.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--accent2);margin-bottom:1rem}
+.north-star .ns-metric{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;margin-bottom:1rem;line-height:1.3}
+.north-star .ns-desc{color:var(--muted);font-size:0.95rem;max-width:600px;margin:0 auto}
+
+/* KPI TABLE */
+.kpi-table{width:100%;border-collapse:separate;border-spacing:0;margin:2rem 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.kpi-table th{background:var(--navy);color:#fff;padding:0.75rem 1rem;text-align:left;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.kpi-table td{padding:0.75rem 1rem;border-bottom:1px solid var(--border);font-size:0.88rem}
+.kpi-table tr:nth-child(even) td{background:rgba(30,41,59,0.3)}
+.kpi-table tr:hover td{background:rgba(59,130,246,0.05)}
+.kpi-table .owner-badge{background:rgba(59,130,246,0.1);color:var(--accent2);padding:0.15rem 0.5rem;border-radius:4px;font-size:0.75rem;font-weight:600}
+
+/* STABILITY QUOTE */
+.quote-block{background:var(--card);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:2rem;margin:3rem 0;font-size:1.15rem;font-style:italic;color:var(--text);line-height:1.8}
+
+/* FOOTER */
+footer{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:0.8rem;border-top:1px solid var(--border)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav .nav-links{display:none}
+  .tier-grid{grid-template-columns:1fr}
+  .pipeline{flex-direction:column}
+  .stage-arrow{transform:rotate(90deg);padding:0.25rem 0}
+  .cascade-level:nth-child(n) .cascade-bar{margin-left:0;margin-right:0}
+  .modal .meta-grid{grid-template-columns:1fr}
+}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">THE SYSTEM</div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#pipeline">Stage Gates</a>
+    <a href="#okrs">OKRs</a>
+    <a href="#campaigns">Campaigns</a>
+    <a href="#org">Org Structure</a>
+    <a href="#meetings">Meetings</a>
+    <a href="#transition">Transition</a>
+    <a href="#northstar">North Star</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">Disrupt Labs | February 2026</div>
+  <h1>THE SYSTEM</h1>
+  <p class="subtitle">The operating model that makes restructures unnecessary. Built by Alpha, Bravo & Charlie.</p>
+  <div class="scroll-hint">Scroll to explore the system &#8595;</div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-badge fade-in">The Problem</div>
+  <h2 class="fade-in">Why We Need This</h2>
+  <p class="section-desc fade-in">9+ ventures. 130 people. 3 restructures in 18 months. Zero stage gates. The root cause was never the people &mdash; it was the missing operating system.</p>
+
+  <div class="stats-bar fade-in">
+    <div class="stat"><div class="num">130</div><div class="label">Employees</div></div>
+    <div class="stat"><div class="num">9+</div><div class="label">Active Ventures</div></div>
+    <div class="stat"><div class="num">67</div><div class="label">GTM Team</div></div>
+    <div class="stat"><div class="num">3</div><div class="label">Restructures</div></div>
+    <div class="stat"><div class="num">0</div><div class="label">Stage Gates</div></div>
+    <div class="stat"><div class="num">25+</div><div class="label">Tools (No Gov)</div></div>
+  </div>
+
+  <div class="problem-grid">
+    <div class="problem-card fade-in">
+      <div class="icon">&#9888;</div>
+      <h3>Resource Waste</h3>
+      <p>Engineering builds before validation. Pods assigned to pre-validation ventures. When products pivot, entire teams sit idle for weeks.</p>
+    </div>
+    <div class="problem-card fade-in">
+      <div class="icon">&#128065;</div>
+      <h3>Visibility Gap</h3>
+      <p>Leadership cannot see through to execution. No standardized reporting, no stage classification, no resource utilization tracking.</p>
+    </div>
+    <div class="problem-card fade-in">
+      <div class="icon">&#128200;</div>
+      <h3>No OKR Cascade</h3>
+      <p>No one from co-founders to pod members knows their quantitative targets. Hub leads cannot assess quality because there are no benchmarks.</p>
+    </div>
+    <div class="problem-card fade-in">
+      <div class="icon">&#128547;</div>
+      <h3>Pivot Fatigue</h3>
+      <p>Three restructures have exhausted the team. Credibility of any new initiative is at risk unless it demonstrates stability and quick results.</p>
+    </div>
+    <div class="problem-card fade-in">
+      <div class="icon">&#9881;</div>
+      <h3>Structural Fragility</h3>
+      <p>One leader has 17 direct reports. Social Media is dependent on one person. I&V team is 3 people for the entire portfolio. 6 employees unallocated.</p>
+    </div>
+    <div class="problem-card fade-in">
+      <div class="icon">&#128176;</div>
+      <h3>No Accountability</h3>
+      <p>Campaigns have no tiered governance. Routine posts and product launches go through the same (or no) approval process.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VENTURE PIPELINE -->
+<section id="pipeline">
+  <div class="section-badge fade-in">Pillar 1</div>
+  <h2 class="fade-in">Venture Lifecycle: Stage Gates</h2>
+  <p class="section-desc fade-in">Every venture must pass through 6 defined stages. No stage can be skipped. Resources, team composition, and investment scale with each gate passage. Click any stage for details.</p>
+
+  <div class="pipeline fade-in">
+    <div class="stage-card" onclick="openModal(0)">
+      <div class="stage-header"><div class="stage-num">Stage 0</div><div class="stage-name">Idea Intake</div></div>
+      <div class="stage-body">
+        <div class="detail"><strong>Duration:</strong> 2-4 weeks</div>
+        <div class="detail"><strong>Team:</strong> Founder only</div>
+        <div class="detail"><strong>Budget:</strong> $0-5K</div>
+        <div class="detail"><strong>Gate:</strong> Alpha + Bravo review</div>
+        <div class="detail"><strong>Kill if:</strong> TAM &lt; $300M or founder loses conviction</div>
+      </div>
+    </div>
+    <div class="stage-arrow">&#8594;</div>
+    <div class="stage-card" onclick="openModal(1)">
+      <div class="stage-header"><div class="stage-num">Stage 1</div><div class="stage-name">Ideation</div></div>
+      <div class="stage-body">
+        <div class="detail"><strong>Duration:</strong> 6-12 weeks</div>
+        <div class="detail"><strong>Team:</strong> I&V Pod (3 people)</div>
+        <div class="detail"><strong>Budget:</strong> $50-150K</div>
+        <div class="detail"><strong>Gate:</strong> InV Protocol Phase 1</div>
+        <div class="detail"><strong>Kill if:</strong> No insights after 12 interviews</div>
+      </div>
+    </div>
+    <div class="stage-arrow">&#8594;</div>
+    <div class="stage-card" onclick="openModal(2)">
+      <div class="stage-header"><div class="stage-num">Stage 2</div><div class="stage-name">Validation</div></div>
+      <div class="stage-body">
+        <div class="detail"><strong>Duration:</strong> 5 weeks (InV Phase 2)</div>
+        <div class="detail"><strong>Team:</strong> I&V Pod + prototype eng</div>
+        <div class="detail"><strong>Budget:</strong> $100-250K</div>
+        <div class="detail"><strong>Gate:</strong> 3+ LOIs, Wynter &gt;3.5</div>
+        <div class="detail"><strong>Kill if:</strong> &lt;10 customer signals at 16 wks</div>
+      </div>
+    </div>
+    <div class="stage-arrow">&#8594;</div>
+    <div class="stage-card" onclick="openModal(3)">
+      <div class="stage-header"><div class="stage-num">Stage 3</div><div class="stage-name">MVP</div></div>
+      <div class="stage-body">
+        <div class="detail"><strong>Duration:</strong> 8-12 weeks</div>
+        <div class="detail"><strong>Team:</strong> Lean Pod (5-6)</div>
+        <div class="detail"><strong>Budget:</strong> $250K-750K</div>
+        <div class="detail"><strong>Gate:</strong> First paying customers</div>
+        <div class="detail"><strong>Kill if:</strong> No revenue signal at 20 wks</div>
+      </div>
+    </div>
+    <div class="stage-arrow">&#8594;</div>
+    <div class="stage-card" onclick="openModal(4)">
+      <div class="stage-header"><div class="stage-num">Stage 4</div><div class="stage-name">PMF</div></div>
+      <div class="stage-body">
+        <div class="detail"><strong>Duration:</strong> 12-24 months</div>
+        <div class="detail"><strong>Team:</strong> Full Pod (8-10)</div>
+        <div class="detail"><strong>Budget:</strong> $750K-2M</div>
+        <div class="detail"><strong>Gate:</strong> $20K MRR, LTV/CAC &gt;3x</div>
+        <div class="detail"><strong>Kill if:</strong> Traction plateau for 3 months</div>
+      </div>
+    </div>
+    <div class="stage-arrow">&#8594;</div>
+    <div class="stage-card" onclick="openModal(5)">
+      <div class="stage-header"><div class="stage-num">Stage 5</div><div class="stage-name">Growth</div></div>
+      <div class="stage-body">
+        <div class="detail"><strong>Duration:</strong> 24+ months</div>
+        <div class="detail"><strong>Team:</strong> Full Pod + Growth</div>
+        <div class="detail"><strong>Budget:</strong> $2M-5M+</div>
+        <div class="detail"><strong>Gate:</strong> Series A readiness</div>
+        <div class="detail"><strong>Target:</strong> Scale channels, expand ICP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OKR CASCADE -->
+<section id="okrs">
+  <div class="section-badge fade-in">Pillar 2</div>
+  <h2 class="fade-in">OKR Cascade: Everyone Knows Their Number</h2>
+  <p class="section-desc fade-in">Portfolio OKRs cascade down through 5 levels. Every person in the organization can trace their work back to the portfolio objective. Click any level for details.</p>
+
+  <div class="cascade fade-in">
+    <div class="cascade-level">
+      <div class="cascade-bar" onclick="toggleCascade(this)">
+        <h4>Level 1: Portfolio OKRs</h4>
+        <span class="cascade-owner">Alpha (CEO) | Annual</span>
+      </div>
+      <div class="cascade-detail">
+        <strong>Example:</strong> O: Build 3 profitable, venture-backed companies by Dec 2026<br>
+        KR1: 2+ ventures at/past PMF ($20K MRR) | KR2: 60% stage advancement rate | KR3: Zero resources on pre-validation ventures<br>
+        <strong>Review:</strong> Annual planning (January) + mid-year review (July). Quarterly check-ins.
+      </div>
+    </div>
+    <div class="cascade-connector"></div>
+    <div class="cascade-level">
+      <div class="cascade-bar" onclick="toggleCascade(this)">
+        <h4>Level 2: Venture OKRs</h4>
+        <span class="cascade-owner">VGL | Quarterly</span>
+      </div>
+      <div class="cascade-detail">
+        <strong>Pre-PMF Example:</strong> O: Validate product-market fit in target segment | KR1: 100+ qualified interviews | KR2: 30%+ feature adoption from pilot | KR3: 3 committed design partners<br>
+        <strong>Post-PMF Example:</strong> O: Scale from $500K to $2M ARR | KR1: 20% MoM MRR growth | KR2: Reduce CAC by 15% | KR3: NRR to 110%<br>
+        <strong>Key Principle:</strong> Pre-PMF ventures focus on discovery velocity, NOT revenue.
+      </div>
+    </div>
+    <div class="cascade-connector"></div>
+    <div class="cascade-level">
+      <div class="cascade-bar" onclick="toggleCascade(this)">
+        <h4>Level 3: Pod OKRs</h4>
+        <span class="cascade-owner">Pod Lead | Monthly</span>
+      </div>
+      <div class="cascade-detail">
+        <strong>Broken into channel-specific KPIs:</strong> SEO (organic traffic, keyword rankings), Content (pieces published, engagement), Social (follower growth, engagement rate), Creative (assets delivered on-time, quality score), Performance Marketing (ROAS, CPA, conversion rate).<br>
+        <strong>Each pod member knows their weekly contribution target.</strong>
+      </div>
+    </div>
+    <div class="cascade-connector"></div>
+    <div class="cascade-level">
+      <div class="cascade-bar" onclick="toggleCascade(this)">
+        <h4>Level 4: Individual OKRs</h4>
+        <span class="cascade-owner">Pod Member | Monthly</span>
+      </div>
+      <div class="cascade-detail">
+        <strong>Day-1 Scorecard:</strong> Every person gets a one-page document showing exactly what they're accountable for, how they'll be measured, and what success looks like.<br>
+        <strong>Example (Content Writer):</strong> O: Drive organic acquisition for Venture X | KR1: 8 blog posts/month (quality score 8+) | KR2: 15% traffic growth | KR3: 3 lead magnets with 5%+ conversion.
+      </div>
+    </div>
+    <div class="cascade-connector"></div>
+    <div class="cascade-level">
+      <div class="cascade-bar" onclick="toggleCascade(this)">
+        <h4>Level 5: Hub Leader OKRs</h4>
+        <span class="cascade-owner">Hub Lead | Quarterly</span>
+      </div>
+      <div class="cascade-detail">
+        <strong>Quality + Capability metrics:</strong> Hub leads own quality standards across ALL pods, not headcount.<br>
+        <strong>Example (Content Hub):</strong> O: Establish content excellence across portfolio | KR1: 90%+ posts meeting quality rubric | KR2: 100% of content team trained on AI tools | KR3: Average time-to-publish reduced by 30%.<br>
+        <strong>Monthly review with Bravo. Quarterly scorecard.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN TIERS -->
+<section id="campaigns">
+  <div class="section-badge fade-in">Pillar 3</div>
+  <h2 class="fade-in">Campaign Governance: Three Tiers</h2>
+  <p class="section-desc fade-in">Not all work is equal. A routine social post and a product launch should NOT go through the same process. Three tiers, three approval chains, three quality standards.</p>
+
+  <div class="tier-grid fade-in">
+    <div class="tier-card">
+      <div class="tier-header">
+        <div class="tier-name">Tier 1: Always-On</div>
+        <div class="tier-subtitle">BAU / Autonomous</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-item"><span class="tier-label">Examples</span> Routine social posts, blog posts, email nurtures, SEO content</div>
+        <div class="tier-item"><span class="tier-label">Executes</span> Pod member autonomously from narrative playbook</div>
+        <div class="tier-item"><span class="tier-label">Approves</span> Self-approval or pod lead peer review</div>
+        <div class="tier-item"><span class="tier-label">Turnaround</span> Same day</div>
+        <div class="tier-item"><span class="tier-label">Quality</span> Brand guidelines compliance check</div>
+      </div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-header">
+        <div class="tier-name">Tier 2: Tactical</div>
+        <div class="tier-subtitle">Hub Lead Review</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-item"><span class="tier-label">Examples</span> Feature launches, seasonal campaigns, channel experiments, case studies</div>
+        <div class="tier-item"><span class="tier-label">Plans</span> Pod member creates plan</div>
+        <div class="tier-item"><span class="tier-label">Reviews</span> Hub Lead approves within 1 day</div>
+        <div class="tier-item"><span class="tier-label">Turnaround</span> 3 business days</div>
+        <div class="tier-item"><span class="tier-label">Quality</span> Brand + product launch readiness + analytics setup</div>
+      </div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-header">
+        <div class="tier-name">Tier 3: Strategic</div>
+        <div class="tier-subtitle">Full Collaborative</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-item"><span class="tier-label">Examples</span> Product launches, rebrand, major PR, conference sponsorship</div>
+        <div class="tier-item"><span class="tier-label">Plans</span> VGL + Hub Leads + Echo collaborative planning session</div>
+        <div class="tier-item"><span class="tier-label">Approves</span> Bravo signs off. Alpha informed.</div>
+        <div class="tier-item"><span class="tier-label">Turnaround</span> 1-2 weeks planning</div>
+        <div class="tier-item"><span class="tier-label">Quality</span> Full audit: brand, legal, ROI projection, competitive positioning</div>
+      </div>
+    </div>
+  </div>
+  <p class="fade-in" style="color:var(--muted);font-size:0.9rem;text-align:center;margin-top:1rem"><strong style="color:var(--text)">Rule:</strong> Pre-validation ventures (Stage 0-2) should not run Tier 3 campaigns. Focus on validation, not marketing.</p>
+</section>
+
+<!-- ORG STRUCTURE -->
+<section id="org">
+  <div class="section-badge fade-in">Pillar 4</div>
+  <h2 class="fade-in">Organizational Structure</h2>
+  <p class="section-desc fade-in">Maximum 7 direct reports per leader. Matrix structure: pod members report to VGL (venture work) and Hub Lead (quality). Clear lanes, clear accountability.</p>
+
+  <div class="org-chart fade-in">
+    <div class="org-level">
+      <div class="org-node primary"><div class="org-code">Alpha</div><div class="org-title">CEO & Co-Founder</div><div class="org-reports">3 direct reports</div></div>
+    </div>
+    <div class="org-connector"></div>
+    <div class="org-level">
+      <div class="org-node primary"><div class="org-code">Bravo</div><div class="org-title">CMO / Director</div><div class="org-reports">6 direct reports</div></div>
+      <div class="org-node"><div class="org-code">Charlie</div><div class="org-title">Business SWAT</div><div class="org-reports">Systems & Ops</div></div>
+      <div class="org-node"><div class="org-code">Head of Labs</div><div class="org-title">Product & Eng</div><div class="org-reports">Tech teams</div></div>
+    </div>
+    <div class="org-connector"></div>
+    <div class="org-level">
+      <div class="org-node"><div class="org-code">VGL Early</div><div class="org-title">Stage 0-2 Ventures</div><div class="org-reports">2-3 pods</div></div>
+      <div class="org-node"><div class="org-code">VGL Growth</div><div class="org-title">Stage 3-4 Ventures</div><div class="org-reports">2-3 pods</div></div>
+      <div class="org-node"><div class="org-code">Head of Hubs</div><div class="org-title">8 Hub Leads</div><div class="org-reports">Quality & Capability</div></div>
+      <div class="org-node"><div class="org-code">Foxtrot</div><div class="org-title">Operations</div><div class="org-reports">ClickUp & Tracking</div></div>
+      <div class="org-node"><div class="org-code">Echo</div><div class="org-title">Creative & Story</div><div class="org-reports">PR, Social, Design</div></div>
+      <div class="org-node"><div class="org-code">Delta</div><div class="org-title">Intl Hiring</div><div class="org-reports">Talent Acquisition</div></div>
+    </div>
+    <div class="org-connector"></div>
+    <div class="org-level" style="gap:0.5rem">
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">SEO</div></div>
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">Content</div></div>
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">Creative</div></div>
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">Social</div></div>
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">PR</div></div>
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">PerfMktg</div></div>
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">Martech</div></div>
+      <div class="org-node" style="min-width:100px;padding:0.6rem 0.8rem"><div class="org-code" style="font-size:0.55rem">Hub</div><div class="org-title" style="font-size:0.72rem">Design</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEETING ARCHITECTURE -->
+<section id="meetings">
+  <div class="section-badge fade-in">Pillar 5</div>
+  <h2 class="fade-in">Meeting Architecture</h2>
+  <p class="section-desc fade-in">Every meeting has a purpose, a duration cap, a required output, and an owner. No one exceeds 8 hours/week in meetings. Information flows upward: daily feeds weekly, weekly feeds bi-weekly, bi-weekly feeds monthly.</p>
+
+  <div class="meeting-timeline fade-in">
+    <div class="meeting-item">
+      <div class="meeting-freq">Daily</div>
+      <h4>Async Standup</h4>
+      <div class="meeting-meta"><span>5 min</span><span>Slack / ClickUp</span><span>Everyone</span></div>
+      <p>What I did yesterday. What I'm doing today. Any blockers. No meeting required &mdash; async text update by 9:30 AM.</p>
+    </div>
+    <div class="meeting-item">
+      <div class="meeting-freq">Weekly</div>
+      <h4>Pod Sync</h4>
+      <div class="meeting-meta"><span>30 min</span><span>Pod Lead + Members</span><span>Output: Updated task board</span></div>
+      <p>Venture-specific execution review. What shipped, what's blocked, what's next. Hub lead joins for quality input (optional).</p>
+    </div>
+    <div class="meeting-item">
+      <div class="meeting-freq">Weekly</div>
+      <h4>CLT Sync (Alpha + Bravo + Charlie)</h4>
+      <div class="meeting-meta"><span>60 min</span><span>Monday 9 AM</span><span>Output: Decision log</span></div>
+      <p>Portfolio snapshot, venture health, blockers, resource needs, gate decisions. The command center.</p>
+    </div>
+    <div class="meeting-item">
+      <div class="meeting-freq">Bi-Weekly</div>
+      <h4>Portfolio Review</h4>
+      <div class="meeting-meta"><span>90 min</span><span>CLT + VGLs</span><span>Output: Stage updates, resource decisions</span></div>
+      <p>All ventures reviewed via one-page scorecards. Green/Amber/Red status. Gate advancement decisions. Resource rebalancing.</p>
+    </div>
+    <div class="meeting-item">
+      <div class="meeting-freq">Monthly</div>
+      <h4>Deep Dive (1 Venture)</h4>
+      <div class="meeting-meta"><span>90 min</span><span>Full team for that venture</span><span>Output: Action plan</span></div>
+      <p>One venture per month gets a full strategic review. Product, GTM, metrics, team, blockers. Coaching opportunity.</p>
+    </div>
+    <div class="meeting-item">
+      <div class="meeting-freq">Monthly</div>
+      <h4>Co-Founder Check-in</h4>
+      <div class="meeting-meta"><span>45 min each</span><span>Alpha/Bravo + Founder</span><span>Output: Updated scorecard</span></div>
+      <p>Founder accountability. Progress vs. expectations. Support needed. Honest conversation about venture trajectory.</p>
+    </div>
+    <div class="meeting-item">
+      <div class="meeting-freq">Quarterly</div>
+      <h4>OKR Setting + Portfolio Rebalancing</h4>
+      <div class="meeting-meta"><span>Half day</span><span>All leadership</span><span>Output: Q+1 OKRs, resource plan</span></div>
+      <p>Set next quarter OKRs at all levels. Rebalance capital and team allocation across portfolio. Talent review (A/B/C grading).</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSITION TIMELINE -->
+<section id="transition">
+  <div class="section-badge fade-in">The Plan</div>
+  <h2 class="fade-in">Transition: March to August 2026</h2>
+  <p class="section-desc fade-in">This is not a restructure. This is the system that makes restructures unnecessary.</p>
+
+  <div class="quote-block fade-in">
+    &ldquo;This structure will not change for 6 months. Improvements happen within the structure, not by replacing it. The next review is September 2026.&rdquo;
+    <br><span style="color:var(--accent);font-style:normal;font-size:0.85rem;font-weight:600">&mdash; The Stability Commitment (Alpha announces Day 1)</span>
+  </div>
+
+  <div class="timeline fade-in">
+    <div class="timeline-card">
+      <div class="phase-label">Phase 1: Get Out of the Mud</div>
+      <h4>March 1-15</h4>
+      <ul>
+        <li>Alpha announces stability commitment at town hall</li>
+        <li>Classify every venture by stage (0-5) and publish</li>
+        <li>Enforce: no pod/VGL for Stage 0-1 ventures</li>
+        <li>Run first venture through InV Protocol as pilot</li>
+        <li>Create one-page scorecard per venture</li>
+        <li>Define Day-1 scorecards for every role</li>
+        <li>Assign 6 unallocated employees</li>
+      </ul>
+    </div>
+    <div class="timeline-card">
+      <div class="phase-label">Phase 2: Foundation</div>
+      <h4>March 16-31</h4>
+      <ul>
+        <li>First meetings on new cadence (CLT weekly, pod syncs)</li>
+        <li>ClickUp restructured (6 spaces, views by role)</li>
+        <li>Scorecard templates live and updating</li>
+        <li>Team workshops (2 hrs each) on new processes</li>
+        <li>1:1 coaching for hub leads and VGLs</li>
+        <li>Everyone trained on the system by March 31</li>
+      </ul>
+    </div>
+    <div class="timeline-card">
+      <div class="phase-label">Phase 3: Structure</div>
+      <h4>April - May</h4>
+      <ul>
+        <li>OKR cascade live for all Stage 3+ ventures</li>
+        <li>New reporting lines active (max 7 per leader)</li>
+        <li>Campaign governance tiers enforced</li>
+        <li>First talent A/B/C assessment round</li>
+        <li>Hub leader accountability framework active</li>
+        <li>Tool consolidation begins (5 tools/month)</li>
+      </ul>
+    </div>
+    <div class="timeline-card">
+      <div class="phase-label">Phase 4: Maturity</div>
+      <h4>June - August</h4>
+      <ul>
+        <li>First quarterly review under new system</li>
+        <li>AI productivity integration (3-5 workflows per hub)</li>
+        <li>Second A/B/C talent assessment</li>
+        <li>Tool consolidation complete (25+ &rarr; 6-8)</li>
+        <li>Full portfolio operating rhythm established</li>
+        <li>Co-founder development program launched</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NORTH STAR -->
+<section id="northstar">
+  <div class="section-badge fade-in">The Goal</div>
+  <h2 class="fade-in">North Star Metric: December 2026</h2>
+
+  <div class="north-star fade-in">
+    <h3>North Star Metric</h3>
+    <div class="ns-metric">Venture Stage Graduation Rate With Evidence</div>
+    <div class="ns-desc">By December 2026, every active venture has a documented stage classification, and zero resources are allocated to ventures that have not passed their current stage gate.</div>
+  </div>
+
+  <table class="kpi-table fade-in">
+    <thead>
+      <tr><th>Metric</th><th>Target (Dec 2026)</th><th>Owner</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Ventures at/past PMF ($20K MRR)</strong></td><td>2+ ventures</td><td><span class="owner-badge">Alpha</span></td></tr>
+      <tr><td><strong>Ventures validated and in MVP</strong></td><td>3+ ventures</td><td><span class="owner-badge">Bravo</span></td></tr>
+      <tr><td><strong>Ventures killed/pivoted early</strong></td><td>2+ (proves gates work)</td><td><span class="owner-badge">Alpha + Bravo</span></td></tr>
+      <tr><td><strong>Ideation to validation decision time</strong></td><td>5 weeks max</td><td><span class="owner-badge">Bravo</span></td></tr>
+      <tr><td><strong>Pod capacity on validated ventures</strong></td><td>80%+</td><td><span class="owner-badge">Charlie</span></td></tr>
+      <tr><td><strong>OKR cascade completion</strong></td><td>100% post-validation</td><td><span class="owner-badge">Bravo</span></td></tr>
+      <tr><td><strong>Process adherence rate</strong></td><td>90%+</td><td><span class="owner-badge">Charlie</span></td></tr>
+      <tr><td><strong>Resource cost per venture per stage</strong></td><td>Decreasing QoQ</td><td><span class="owner-badge">Charlie</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p><strong>THE SYSTEM</strong> &mdash; Disrupt Labs Operating Model v2.0</p>
+  <p style="margin-top:0.5rem">Confidential | February 2026 | Built by Alpha, Bravo & Charlie</p>
+</footer>
+
+<!-- STAGE DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <button class="close-btn" onclick="closeModal(event)">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// Stage data for modals
+const stages = [
+  {
+    name: "Stage 0: Idea Intake",
+    color: "#8b5cf6",
+    entry: ["Founder(s) pass Alpha's founder assessment","Problem is real (customer interviews, not desk research)","Market size > $500M addressable","No legal, IP, or founder conflict issues","Founder commits 40+ hours/week minimum"],
+    exit: ["Can articulate Problem > Customer > Solution in <30 seconds","5-10 customer conversations completed (problem interviews)","Initial market map (TAM/SAM/SOM)","Co-founder identified or committed path","Product intuition (rough wireframes, NOT code)"],
+    time: "2-4 weeks (hard stop at 4 weeks)",
+    team: "Founder(s) only. No DL staff allocation.",
+    budget: "$0-5K from discretionary fund (one-time)",
+    kill: "TAM < $300M, founder loses conviction, founder can't commit 40hrs/week",
+    decides: "Alpha decides, Bravo consulted"
+  },
+  {
+    name: "Stage 1: Ideation (InV Protocol Phase 1)",
+    color: "#3b82f6",
+    entry: ["Cleared Stage 0 gate","Co-founder(s) formally committed","Problem validated with 5+ interviews","Initial product hypothesis documented","Alpha assigns Venture Godparent (VGL)"],
+    exit: ["15-20 problem interviews completed, patterns identified","Product spec drafted (what we're building and why)","Tech architecture sketched (no code required yet)","Founder skill gaps identified","3-month runway budget drafted ($50-150K)","Founder scorecard: Leadership 8/10+, Coachability 8/10+"],
+    time: "6-12 weeks (hard gate at 12 weeks)",
+    team: "I&V Pod (Bravo + 2 researchers). Founding team (2-3). 1-2 junior contractors.",
+    budget: "$50-150K (founder salary draw + contractors). 20% Hub chargeback.",
+    kill: "Founder team conflict, interviews plateau at 12 with no insights, can't articulate differentiation",
+    decides: "VGL recommends, Alpha decides, Bravo + Charlie consulted"
+  },
+  {
+    name: "Stage 2: Validation (InV Protocol Phase 2)",
+    color: "#06b6d4",
+    entry: ["Cleared Stage 1 gate","15+ customer interviews with validation","Product roadmap (6-month)","Team expanded to 2-3","Budget secured for 6-month runway"],
+    exit: ["3+ LOIs or strong intent signals from target customers","Wynter message test score > 3.5/5.0 (clarity + relevance)","15-20 structured 'Say' interviews with pricing validation","Landing page live with measurable traction","MVB (Minimum Viable Brand) created","Ad CTR > 1.5% from target ICP"],
+    time: "5-8 weeks (InV Protocol Phase 2). Hard gate at 16 weeks.",
+    team: "I&V Pod + prototype engineering. VGL at 20% allocation. No full pod yet.",
+    budget: "$100-250K for 6-month runway. Includes validation ad spend ($500-2K).",
+    kill: "<10 customer signals at 16 weeks, founder distracted by fundraising, economic model reveals TAM < $300M",
+    decides: "Alpha + VGL + Bravo + Charlie (1-hour gate meeting)"
+  },
+  {
+    name: "Stage 3: MVP Build",
+    color: "#f59e0b",
+    entry: ["Cleared Stage 2 validation gate","3+ LOIs / design partners committed","MVP feature list locked (5-7 core features)","Engineering team hired and onboarded","Financial model v1 with unit economics"],
+    exit: ["MVP shipped and in hands of design partners","First paying customers (any amount)","Activation rate > 30% for pilot users","Retention signal (week-4 retention > 40%)","Sales process documented (even if founder-led)","$20K MRR or clear path within 90 days"],
+    time: "8-12 weeks. Hard gate at 20 weeks.",
+    team: "Lean Pod (5-6): VGL + 2-3 engineers + 1-2 GTM (content/growth). First pod assigned.",
+    budget: "$250K-750K. Engineering salaries, infrastructure, initial go-to-market spend.",
+    kill: "No revenue signal at 20 weeks, product fundamentally doesn't work, design partners churn",
+    decides: "VGL presents, Alpha decides, Bravo + Charlie consulted"
+  },
+  {
+    name: "Stage 4: Product-Market Fit",
+    color: "#f97316",
+    entry: ["Cleared Stage 3 gate","First paying customers acquired","MVP live with measurable traction","Sales process exists (even if rough)","Unit economics hypothesis testable"],
+    exit: ["$20K MRR achieved (the PMF gate)","LTV/CAC > 3x","Repeatable sales motion (not just founder-led)","Net Revenue Retention > 100%","Clear ICP validated with 50+ customers","Channel economics proven for 2+ channels"],
+    time: "12-24 months. Quarterly reviews.",
+    team: "Full Pod (8-10): VGL + full engineering + full GTM pod + hub support activated.",
+    budget: "$750K-2M. Full team costs, marketing spend, tool stack.",
+    kill: "Traction plateau for 3+ months, retention cliff, founder departure, unit economics broken",
+    decides: "Alpha quarterly review with full data package"
+  },
+  {
+    name: "Stage 5: Growth & Scale",
+    color: "#22c55e",
+    entry: ["Passed PMF gate ($20K+ MRR, LTV/CAC > 3x)","Repeatable sales motion proven","Clear expansion path (new ICPs, geographies, products)","Team capable of operating semi-autonomously"],
+    exit: ["Series A readiness or self-sustaining profitability","$100K+ MRR","Team fully autonomous","Playbook documented for DL institutional knowledge"],
+    time: "24+ months. Ongoing.",
+    team: "Full Pod + Growth resources. Dedicated engineering. All hub support.",
+    budget: "$2M-5M+. Full operational budget. Performance marketing at scale.",
+    kill: "Market shift makes product irrelevant, cannot achieve profitability path, better acquisition opportunity",
+    decides: "Alpha + Board for exit/continuation decisions"
+  }
+];
+
+function openModal(idx) {
+  const s = stages[idx];
+  document.getElementById('modalBody').innerHTML = `
+    <h3 style="color:${s.color}">${s.name}</h3>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-label">Max Duration</div><div class="meta-value">${s.time}</div></div>
+      <div class="meta-item"><div class="meta-label">Budget Envelope</div><div class="meta-value">${s.budget}</div></div>
+      <div class="meta-item"><div class="meta-label">Team Composition</div><div class="meta-value" style="font-size:0.85rem">${s.team}</div></div>
+      <div class="meta-item"><div class="meta-label">Who Decides</div><div class="meta-value" style="font-size:0.85rem">${s.decides}</div></div>
+    </div>
+    <div class="criteria-section">
+      <h4 style="color:#22c55e">Entry Criteria</h4>
+      <ul class="criteria-list">${s.entry.map(e=>`<li>${e}</li>`).join('')}</ul>
+    </div>
+    <div class="criteria-section">
+      <h4 style="color:#3b82f6">Exit Criteria (Gate Requirements)</h4>
+      <ul class="criteria-list">${s.exit.map(e=>`<li>${e}</li>`).join('')}</ul>
+    </div>
+    <div class="criteria-section">
+      <h4 style="color:#ef4444">Kill Criteria</h4>
+      <ul class="criteria-list"><li>${s.kill}</li></ul>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay') || e.target.classList.contains('close-btn')) {
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+}
+
+function toggleCascade(el) {
+  const detail = el.nextElementSibling;
+  detail.classList.toggle('open');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  document.querySelectorAll('nav .nav-links a').forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
